@@ -1,7 +1,7 @@
 ---
 locale: vi
 title: "Batching trong các hệ thống hiện đại"
-description: Khi nào nên chạy batch, request nào có thể gộp chung, và các request còn lại chờ ở đâu
+description: "Cách batching hoạt động trong model serving: thời điểm tạo batch, điều kiện gộp request, hàng đợi và giới hạn"
 pubDate: 2026-07-01
 tags: [AI, batching, optimization]
 draft: false

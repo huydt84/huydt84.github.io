@@ -1,7 +1,7 @@
 ---
 locale: ja
 title: "現代システムにおける Batching"
-description: batch をいつ実行するか、どの request をまとめられるか、残りをどこで待たせるか
+description: "モデル serving における batching の仕組み：実行タイミング、まとめられる条件、キュー設計と上限"
 pubDate: 2026-07-01
 tags: [AI, batching, optimization]
 draft: false

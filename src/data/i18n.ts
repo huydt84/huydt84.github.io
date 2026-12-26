@@ -82,7 +82,7 @@ const repo = (name: string) => `https://github.com/huydt84/${name}`;
 export const localeContent: Record<Locale, LocaleContent> = {
   en: {
     meta: {
-      siteTitle: "Dinh Trong Huy, AI engineer",
+      siteTitle: "Dinh Trong Huy | AI Engineer",
       siteDescription:
         "Dinh Trong Huy leads an AI team at avatarin in Tokyo and builds MLX Air, an inference server for Apple Silicon.",
     },
@@ -93,7 +93,7 @@ export const localeContent: Record<Locale, LocaleContent> = {
       otherProjects: "Other projects",
       writing: "Writing",
       language: "Language",
-      theme: "Switch between light and dark",
+      theme: "Toggle light and dark theme",
       skipToContent: "Skip to content",
       email: "Email",
       sourceCode: "Source code",
@@ -101,82 +101,82 @@ export const localeContent: Record<Locale, LocaleContent> = {
       comments: "Comments",
       allPosts: "All posts",
       noPosts: "No posts yet.",
-      backHome: "Go to the homepage",
-      blogDescription: "Notes on how language models are served: caching, batching and memory.",
-      notFoundTitle: "This page doesn’t exist",
-      notFoundBody: "The address may be mistyped, or the page may have moved.",
+      backHome: "Back to home",
+      blogDescription: "Notes on LLM serving: caching, batching, and memory.",
+      notFoundTitle: "Page not found",
+      notFoundBody: "This page doesn’t exist or may have moved.",
       commentsNotConfigured: "Comments are not set up yet.",
     },
     hero: {
-      headline: "I’m Huy. I make language models run faster.",
+      headline: "Hi, I’m Huy. I work on LLM inference and AI systems.",
       intro:
-        "I lead a team of four engineers at avatarin in Tokyo, building document search and conversational AI. Outside work I write MLX Air, an inference server for Apple Silicon Macs.",
+        "I lead a team of four engineers at avatarin in Tokyo, working on document search and conversational AI. In my spare time, I build MLX Air, an inference server for Apple Silicon Macs.",
     },
     demo: {
-      title: "Twelve requests sharing four GPU slots",
+      title: "12 requests sharing 4 GPU slots",
       modes: { static: "Static batching", continuous: "Continuous batching" },
-      status: "{done} of {total} done in {step} steps, slots {busy}% busy",
-      legend: { prompt: "Reading the prompt", output: "Writing tokens", held: "Waiting for the batch" },
-      learnMore: "Read how batching works",
+      status: "{done}/{total} done in {step} steps, {busy}% slot utilization",
+      legend: { prompt: "Prompt prefill", output: "Token generation", held: "Idle (waiting on batch)" },
+      learnMore: "Read my post on batching",
       replay: "Replay",
     },
     mlxAir: {
       description:
-        "An OpenAI-compatible inference server for Apple Silicon. A Rust gateway handles HTTP, streaming, queueing and cancellation. A Python worker runs the model on MLX, with its own scheduler, paged KV cache and Metal kernels. It serves chat, speech-to-text and text-to-speech.",
-      benchmarkTitle: "Speed before and after optimization",
-      columns: { model: "Model", metric: "Measured", before: "Before", after: "After" },
-      metrics: { timePerToken: "Time per token", timeToFirstToken: "First token, 3,725-token prompt" },
-      install: "Install the latest release",
+        "An OpenAI-compatible inference server for Apple Silicon. A Rust gateway handles HTTP, streaming, queueing, and request cancellation, while a Python worker runs models on MLX with a custom scheduler, paged KV cache, and Metal kernels. Supports chat, speech-to-text, and text-to-speech.",
+      benchmarkTitle: "Before and after optimization",
+      columns: { model: "Model", metric: "Metric", before: "Before", after: "After" },
+      metrics: { timePerToken: "Time per token", timeToFirstToken: "First token (3,725-token prompt)" },
+      install: "Install latest release",
     },
     projects: [
       {
         name: "SecretGuard",
         url: repo("secret-guard"),
         description:
-          "Command-line tool in Go that finds leaked secrets in code, git history, AI agent logs and Docker metadata, then helps you clean them up.",
+          "Go CLI that scans code, git history, AI agent logs, and Docker metadata for leaked secrets and helps clean them up.",
       },
       {
         name: "Kotoba",
         url: repo("japanese-flashcard"),
         description:
-          "Japanese vocabulary app for Vietnamese speakers. Teachers create classes and flashcards; students review on a personal schedule.",
+          "Japanese vocabulary app for Vietnamese learners. Teachers create classes and flashcards, and students review them on their own schedule.",
       },
       {
         name: "House Checklist",
         url: repo("house-checklist"),
         description:
-          "Apartment-hunting app for Japan. Keep a shortlist, take notes at viewings, and compare places by cost and commute.",
+          "Apartment-hunting app for Japan to track a shortlist, take viewing notes, and compare places by cost and commute.",
       },
       {
         name: "Trip planner",
         url: repo("travel-plan"),
         description:
-          "Live itinerary for group trips, with comments, suggested changes and shared expenses.",
+          "Shared itinerary for group trips with comments, suggested changes, and shared expenses.",
       },
       {
         name: "Gmail assistant",
         url: repo("google-management"),
         description:
-          "Rust service that sorts incoming mail, summarizes what matters with a local model on MLX Air, and messages me on Telegram.",
+          "Rust service that sorts incoming emails, summarizes the important ones with a local model on MLX Air, and sends them to me on Telegram.",
       },
       {
         name: "Vietnamese text-to-speech",
         description:
-          "Graduation thesis: five regional voices trained on a dataset I built, and a pipeline that turns online news into audio.",
+          "Graduation thesis: 5 regional voices trained on a dataset I put together, plus a pipeline that converts online news into audio.",
       },
     ],
     openSource: {
       title: "Open source",
       intro:
-        "In 2025 I added embedding and reranking models to llama.cpp, a C/C++ inference engine, by converting them to GGUF and writing their inference graphs.",
+        "In 2025, I contributed embedding and reranking model support to llama.cpp, converting weights to GGUF and implementing their inference graphs.",
       pullRequests: {
         neobert: "Support for NeoBERT",
         distilbert: "Support for DistilBERT",
         bertRerank: "Reranking with BERT sequence classifiers",
         geglu: "GEGLU activation function",
-        replicaSet: "MongoDB replica sets in test containers",
+        replicaSet: "MongoDB replica set support",
       },
-      all: "All my merged llama.cpp pull requests",
+      all: "All merged llama.cpp PRs",
     },
     experience: {
       title: "Experience",
@@ -185,32 +185,32 @@ export const localeContent: Record<Locale, LocaleContent> = {
           company: "avatarin",
           location: "Tokyo",
           roles: [
-            { title: "AI Team Lead", period: "Jan 2026 to now" },
-            { title: "AI Engineer", period: "Oct 2025 to Jan 2026" },
+            { title: "AI Team Lead", period: "Jan 2026 - Present" },
+            { title: "AI Engineer", period: "Oct 2025 - Jan 2026" },
           ],
           highlights: [
-            "Lead the team behind avatarin EMI, an enterprise platform that handles documents mixing text and images.",
-            "Built the document pipeline from parsing to reranking, and cut search operations by about 25% with caching and query filtering.",
-            "Built guided agents for Q&A and flight booking, and halved the number of LLM calls they make.",
-            "Wrote a moderation service with a Rust tokenizer that handles 20 times the throughput of the Python Triton server.",
-            "Designed request clustering and routing so LLM servers reuse more of their KV cache.",
+            "Lead the team building avatarin EMI, an enterprise platform for multimodal documents (text and images).",
+            "Built the document pipeline from parsing to reranking, cutting search operations by about 25% through caching and query filtering.",
+            "Built guided agents for Q&A and flight booking, cutting their LLM calls in half.",
+            "Built a moderation service with a Rust tokenizer, reaching 20x the throughput of the Python Triton server.",
+            "Designed request clustering and routing to improve KV cache reuse across LLM servers.",
           ],
         },
         {
           company: "Brains Technology",
           location: "Tokyo",
-          roles: [{ title: "Software Engineer", period: "Nov 2024 to Sep 2025" }],
+          roles: [{ title: "Software Engineer", period: "Nov 2024 - Sep 2025" }],
           highlights: [
-            "Built ChatEI, which answers questions over company documents, and an agent-based search product.",
-            "Cut time to first response from 3.5 s to 2.5 s with faster search, llama.cpp embeddings and caching.",
+            "Built ChatEI, an enterprise document Q&A system, along with an agent-based search product.",
+            "Reduced time to first response from 3.5s to 2.5s using faster search, llama.cpp embeddings, and caching.",
           ],
         },
         {
           company: "Sun Asterisk Vietnam",
           location: "Hanoi",
-          roles: [{ title: "AI Engineer Intern", period: "May 2022 to Sep 2023" }],
+          roles: [{ title: "AI Engineer Intern", period: "May 2022 - Sep 2023" }],
           highlights: [
-            "Built an internal taxpayer verification tool that cut manual checking time by 83%.",
+            "Built an internal taxpayer verification tool that cut manual review time by 83%.",
             "Prototyped a platform that turns text into talking-head videos.",
           ],
         },
@@ -222,22 +222,22 @@ export const localeContent: Record<Locale, LocaleContent> = {
     },
     about: {
       paragraphs: [
-        "Most of my time goes into the layer between a model and the people using it: schedulers, caches, kernels and retrieval.",
-        "Away from the keyboard I play chess and football.",
+        "Most of my work focuses on LLM serving and infrastructure: schedulers, caches, kernels, and retrieval.",
+        "In my free time, I play chess and football.",
       ],
       facts: [
-        { label: "Education", value: "Bachelor’s in Information Technology, Hanoi University of Science and Technology, 2024. GPA 3.5." },
-        { label: "Languages", value: "English (IELTS 7.0) and Japanese (JLPT N3)" },
+        { label: "Education", value: "Bachelor’s in Information Technology, Hanoi University of Science and Technology (2024), GPA 3.5" },
+        { label: "Languages", value: "English (IELTS 7.0), Japanese (JLPT N3)" },
         { label: "Inference", value: "MLX, Metal, llama.cpp, Triton, ONNX, PyTorch" },
         { label: "Programming", value: "Python, Rust, Go, C++, JavaScript" },
-        { label: "Services", value: "FastAPI, Gin, Node.js, Docker" },
+        { label: "Backend", value: "FastAPI, Gin, Node.js, Docker" },
         { label: "Data", value: "PostgreSQL, MongoDB, MySQL, Milvus" },
       ],
     },
   },
   vi: {
     meta: {
-      siteTitle: "Đinh Trọng Huy, kỹ sư AI",
+      siteTitle: "Đinh Trọng Huy | Kỹ sư AI",
       siteDescription:
         "Đinh Trọng Huy dẫn dắt nhóm AI tại avatarin ở Tokyo và phát triển MLX Air, inference server cho Apple Silicon.",
     },
@@ -257,81 +257,81 @@ export const localeContent: Record<Locale, LocaleContent> = {
       allPosts: "Tất cả bài viết",
       noPosts: "Chưa có bài viết nào.",
       backHome: "Về trang chủ",
-      blogDescription: "Ghi chép về cách vận hành mô hình ngôn ngữ: cache, batching và bộ nhớ.",
-      notFoundTitle: "Trang này không tồn tại",
-      notFoundBody: "Có thể địa chỉ bị gõ sai hoặc trang đã được chuyển đi.",
+      blogDescription: "Ghi chép về LLM serving: cache, batching và bộ nhớ.",
+      notFoundTitle: "Không tìm thấy trang",
+      notFoundBody: "Có thể đường dẫn bị gõ sai hoặc trang đã được chuyển đi.",
       commentsNotConfigured: "Phần bình luận chưa được thiết lập.",
     },
     hero: {
-      headline: "Tôi là Huy. Tôi giúp mô hình ngôn ngữ chạy nhanh hơn.",
+      headline: "Chào bạn, tôi là Huy. Tôi làm về suy luận LLM và hệ thống AI.",
       intro:
-        "Tôi dẫn dắt nhóm bốn kỹ sư tại avatarin ở Tokyo, xây dựng hệ thống tìm kiếm tài liệu và AI hội thoại. Ngoài giờ làm, tôi viết MLX Air, một inference server cho máy Mac dùng Apple Silicon.",
+        "Tôi đang dẫn dắt nhóm 4 kỹ sư tại avatarin ở Tokyo, xây dựng hệ thống tìm kiếm tài liệu và AI hội thoại. Ngoài giờ làm, tôi phát triển MLX Air, một inference server cho máy Mac Apple Silicon.",
     },
     demo: {
-      title: "Mười hai request dùng chung bốn slot GPU",
+      title: "12 request dùng chung 4 slot GPU",
       modes: { static: "Static batching", continuous: "Continuous batching" },
-      status: "Xong {done}/{total} sau {step} bước, slot bận {busy}%",
-      legend: { prompt: "Đọc prompt", output: "Sinh token", held: "Chờ cả batch kết thúc" },
-      learnMore: "Đọc về cách batching hoạt động",
+      status: "Xong {done}/{total} sau {step} bước, slot hoạt động {busy}%",
+      legend: { prompt: "Prefill (prompt)", output: "Sinh token", held: "Chờ batch kết thúc" },
+      learnMore: "Đọc bài viết về batching",
       replay: "Chạy lại",
     },
     mlxAir: {
       description:
-        "Inference server cho Apple Silicon, tương thích với API của OpenAI. Gateway viết bằng Rust lo HTTP, streaming, hàng đợi và hủy request. Worker Python chạy mô hình trên MLX với scheduler, paged KV cache và Metal kernel riêng. Hỗ trợ chat, chuyển giọng nói thành văn bản và ngược lại.",
-      benchmarkTitle: "Tốc độ trước và sau khi tối ưu",
+        "Inference server cho Apple Silicon, tương thích API của OpenAI. Gateway viết bằng Rust xử lý HTTP, streaming, hàng đợi và hủy request, còn worker Python chạy mô hình trên MLX với scheduler, paged KV cache và Metal kernel tự viết. Hỗ trợ chat, speech-to-text và text-to-speech.",
+      benchmarkTitle: "Kết quả trước và sau khi tối ưu",
       columns: { model: "Mô hình", metric: "Chỉ số", before: "Trước", after: "Sau" },
-      metrics: { timePerToken: "Thời gian mỗi token", timeToFirstToken: "Token đầu tiên, prompt 3.725 token" },
-      install: "Cài bản mới nhất",
+      metrics: { timePerToken: "Thời gian mỗi token", timeToFirstToken: "Token đầu tiên (prompt 3.725 token)" },
+      install: "Cài đặt bản mới nhất",
     },
     projects: [
       {
         name: "SecretGuard",
         url: repo("secret-guard"),
         description:
-          "Công cụ dòng lệnh viết bằng Go, tìm secret bị lộ trong mã nguồn, lịch sử git, log của AI agent và metadata của Docker, rồi hỗ trợ xử lý.",
+          "Công cụ CLI viết bằng Go giúp quét secret bị lộ trong mã nguồn, lịch sử git, log của AI agent và metadata của Docker, kèm hỗ trợ xử lý.",
       },
       {
         name: "Kotoba",
         url: repo("japanese-flashcard"),
         description:
-          "Ứng dụng học từ vựng tiếng Nhật cho người Việt. Giáo viên tạo lớp và flashcard, học sinh ôn theo lịch riêng.",
+          "Ứng dụng học từ vựng tiếng Nhật cho người Việt. Giáo viên tạo lớp và bộ flashcard, còn học sinh ôn tập theo lịch riêng.",
       },
       {
         name: "House Checklist",
         url: repo("house-checklist"),
         description:
-          "Ứng dụng tìm thuê nhà ở Nhật. Lưu danh sách nhà quan tâm, ghi chú khi đi xem và so sánh các căn theo chi phí và quãng đường đi lại.",
+          "Ứng dụng hỗ trợ tìm thuê nhà ở Nhật. Lưu danh sách nhà đang cân nhắc, ghi chú khi đi xem và so sánh theo chi phí lẫn thời gian đi lại.",
       },
       {
         name: "Lên kế hoạch du lịch",
         url: repo("travel-plan"),
         description:
-          "Lịch trình trực tiếp cho chuyến đi theo nhóm, có bình luận, đề xuất thay đổi và theo dõi chi phí chung.",
+          "Lịch trình dùng chung cho các chuyến đi nhóm, hỗ trợ bình luận, đề xuất chỉnh sửa và theo dõi chi phí chung.",
       },
       {
         name: "Trợ lý Gmail",
         url: repo("google-management"),
         description:
-          "Dịch vụ viết bằng Rust, phân loại thư đến, tóm tắt thư quan trọng bằng mô hình chạy cục bộ trên MLX Air và nhắn cho tôi qua Telegram.",
+          "Service viết bằng Rust giúp phân loại email đến, tóm tắt các thư quan trọng bằng mô hình chạy cục bộ trên MLX Air rồi gửi qua Telegram.",
       },
       {
         name: "Chuyển văn bản tiếng Việt thành giọng nói",
         description:
-          "Đồ án tốt nghiệp: năm giọng vùng miền huấn luyện trên bộ dữ liệu tự xây dựng, cùng pipeline chuyển tin tức trên mạng thành audio.",
+          "Đồ án tốt nghiệp: 5 giọng vùng miền huấn luyện trên bộ dữ liệu tự xây dựng, kèm pipeline chuyển tin tức trực tuyến thành audio.",
       },
     ],
     openSource: {
       title: "Mã nguồn mở",
       intro:
-        "Năm 2025, tôi thêm các mô hình embedding và reranking vào llama.cpp, một inference engine viết bằng C/C++, bằng cách chuyển chúng sang GGUF và viết đồ thị suy luận.",
+        "Năm 2025, tôi đóng góp hỗ trợ cho các mô hình embedding và reranking vào llama.cpp bằng cách chuyển đổi sang định dạng GGUF và cài đặt đồ thị suy luận.",
       pullRequests: {
         neobert: "Hỗ trợ NeoBERT",
         distilbert: "Hỗ trợ DistilBERT",
-        bertRerank: "Reranking bằng BERT phân loại chuỗi",
+        bertRerank: "Reranking với mô hình phân loại chuỗi BERT",
         geglu: "Hàm kích hoạt GEGLU",
-        replicaSet: "MongoDB replica set trong test container",
+        replicaSet: "Hỗ trợ MongoDB replica set",
       },
-      all: "Tất cả pull request llama.cpp đã được merge",
+      all: "Tất cả PR đã được merge trên llama.cpp",
     },
     experience: {
       title: "Kinh nghiệm",
@@ -340,33 +340,33 @@ export const localeContent: Record<Locale, LocaleContent> = {
           company: "avatarin",
           location: "Tokyo",
           roles: [
-            { title: "Trưởng nhóm AI", period: "01/2026 đến nay" },
-            { title: "Kỹ sư AI", period: "10/2025 đến 01/2026" },
+            { title: "Trưởng nhóm AI", period: "01/2026 - hiện tại" },
+            { title: "Kỹ sư AI", period: "10/2025 - 01/2026" },
           ],
           highlights: [
-            "Dẫn dắt nhóm phát triển avatarin EMI, nền tảng cho doanh nghiệp, xử lý tài liệu gồm cả văn bản lẫn hình ảnh.",
-            "Xây dựng pipeline tài liệu từ parsing đến reranking, giảm khoảng 25% số lượt tìm kiếm nhờ cache và lọc truy vấn.",
-            "Xây dựng agent theo kịch bản cho hỏi đáp và đặt vé máy bay, giảm một nửa số lần gọi LLM.",
-            "Viết dịch vụ kiểm duyệt dùng tokenizer Rust, throughput cao gấp 20 lần Triton server bằng Python.",
-            "Thiết kế cơ chế gom nhóm và định tuyến request để LLM server tái sử dụng KV cache nhiều hơn.",
+            "Dẫn dắt nhóm phát triển avatarin EMI, nền tảng doanh nghiệp xử lý tài liệu đa phương thức (văn bản và hình ảnh).",
+            "Xây dựng pipeline xử lý tài liệu từ parsing đến reranking, giảm khoảng 25% số lượt tìm kiếm nhờ caching và lọc truy vấn.",
+            "Xây dựng các agent theo kịch bản cho hỏi đáp và đặt vé máy bay, giảm một nửa số lần gọi LLM.",
+            "Xây dựng service kiểm duyệt dùng Rust tokenizer, đạt throughput cao gấp 20 lần Triton server viết bằng Python.",
+            "Thiết kế cơ chế gom nhóm và định tuyến request giúp các LLM server tái sử dụng KV cache hiệu quả hơn.",
           ],
         },
         {
           company: "Brains Technology",
           location: "Tokyo",
-          roles: [{ title: "Kỹ sư phần mềm", period: "11/2024 đến 09/2025" }],
+          roles: [{ title: "Kỹ sư phần mềm", period: "11/2024 - 09/2025" }],
           highlights: [
-            "Xây dựng ChatEI, sản phẩm hỏi đáp trên tài liệu doanh nghiệp, và một sản phẩm tìm kiếm dựa trên agent.",
-            "Giảm thời gian phản hồi đầu tiên từ 3,5 s xuống 2,5 s nhờ tối ưu tìm kiếm, chạy embedding bằng llama.cpp và cache.",
+            "Xây dựng ChatEI, hệ thống hỏi đáp trên tài liệu doanh nghiệp, cùng một sản phẩm tìm kiếm dùng agent.",
+            "Giảm thời gian phản hồi đầu tiên từ 3,5 giây xuống 2,5 giây nhờ tối ưu tìm kiếm, chạy embedding bằng llama.cpp và caching.",
           ],
         },
         {
           company: "Sun Asterisk Vietnam",
           location: "Hà Nội",
-          roles: [{ title: "Thực tập sinh kỹ sư AI", period: "05/2022 đến 09/2023" }],
+          roles: [{ title: "Thực tập sinh kỹ sư AI", period: "05/2022 - 09/2023" }],
           highlights: [
             "Xây dựng công cụ nội bộ xác minh người nộp thuế, giảm 83% thời gian kiểm tra thủ công.",
-            "Làm bản thử nghiệm nền tảng tạo video người nói từ văn bản.",
+            "Làm bản thử nghiệm nền tảng tạo video talking-head từ văn bản.",
           ],
         },
       ],
@@ -377,15 +377,15 @@ export const localeContent: Record<Locale, LocaleContent> = {
     },
     about: {
       paragraphs: [
-        "Phần lớn thời gian tôi làm với lớp nằm giữa mô hình và người dùng: scheduler, cache, kernel và hệ thống truy xuất.",
+        "Phần lớn công việc của tôi tập trung vào mảng suy luận và vận hành LLM: scheduler, KV cache, kernel và hệ thống truy xuất.",
         "Lúc rảnh tôi chơi cờ vua và đá bóng.",
       ],
       facts: [
-        { label: "Học vấn", value: "Cử nhân Công nghệ Thông tin, Đại học Bách khoa Hà Nội, 2024. GPA 3.5." },
-        { label: "Ngoại ngữ", value: "Tiếng Anh (IELTS 7.0) và tiếng Nhật (JLPT N3)" },
-        { label: "Suy luận mô hình", value: "MLX, Metal, llama.cpp, Triton, ONNX, PyTorch" },
+        { label: "Học vấn", value: "Cử nhân Công nghệ Thông tin, Đại học Bách khoa Hà Nội (2024), GPA 3.5" },
+        { label: "Ngoại ngữ", value: "Tiếng Anh (IELTS 7.0), tiếng Nhật (JLPT N3)" },
+        { label: "Suy luận", value: "MLX, Metal, llama.cpp, Triton, ONNX, PyTorch" },
         { label: "Lập trình", value: "Python, Rust, Go, C++, JavaScript" },
-        { label: "Dịch vụ", value: "FastAPI, Gin, Node.js, Docker" },
+        { label: "Backend", value: "FastAPI, Gin, Node.js, Docker" },
         { label: "Dữ liệu", value: "PostgreSQL, MongoDB, MySQL, Milvus" },
       ],
     },
@@ -394,7 +394,7 @@ export const localeContent: Record<Locale, LocaleContent> = {
     meta: {
       siteTitle: "Dinh Trong Huy | AIエンジニア",
       siteDescription:
-        "東京のavatarinでAIチームを率いるDinh Trong Huyのサイト。Apple Silicon向け推論サーバー「MLX Air」を開発しています。",
+        "東京のavatarinでAIチームをリードするDinh Trong Huyのサイト。Apple Silicon向け推論サーバー「MLX Air」を開発しています。",
     },
     name: "Dinh Trong Huy",
     ui: {
@@ -412,30 +412,30 @@ export const localeContent: Record<Locale, LocaleContent> = {
       allPosts: "すべての記事",
       noPosts: "記事はまだありません。",
       backHome: "ホームへ戻る",
-      blogDescription: "言語モデルを動かす仕組みについてのノート。キャッシュ、バッチ処理、メモリなど。",
+      blogDescription: "LLMサービングについてのメモ。キャッシュ、バッチ処理、メモリ管理など。",
       notFoundTitle: "ページが見つかりません",
       notFoundBody: "URLが間違っているか、ページが移動した可能性があります。",
       commentsNotConfigured: "コメント欄はまだ設定されていません。",
     },
     hero: {
-      headline: "Huyです。言語モデルの推論を速くしています。",
+      headline: "Huyです。LLMの推論とAIシステムを開発しています。",
       intro:
-        "東京のavatarinで4人のエンジニアチームを率い、文書検索と会話AIを開発しています。個人では、Apple Silicon搭載Mac向けの推論サーバー「MLX Air」を作っています。",
+        "東京のavatarinで4人のエンジニアチームをリードし、文書検索と会話AIを開発しています。個人開発では、Apple Silicon搭載Mac向けの推論サーバー「MLX Air」を作っています。",
     },
     demo: {
       title: "12件のリクエストで4つのGPUスロットを共有",
       modes: { static: "静的バッチ", continuous: "連続バッチ" },
       status: "{step}ステップで{total}件中{done}件完了、稼働率{busy}%",
-      legend: { prompt: "プロンプトを読み込み中", output: "トークンを生成中", held: "バッチの終了待ち" },
-      learnMore: "バッチ処理の仕組みを読む",
+      legend: { prompt: "プリフィル（プロンプト）", output: "トークン生成", held: "バッチ終了待ち" },
+      learnMore: "バッチ処理の記事を読む",
       replay: "もう一度再生",
     },
     mlxAir: {
       description:
-        "OpenAI互換のApple Silicon向け推論サーバーです。HTTP、ストリーミング、キュー、キャンセルはRust製ゲートウェイが担当し、モデルの実行はMLX上のPythonワーカーが担当します。スケジューラ、ページ化KVキャッシュ、Metalカーネルは自作です。チャット、音声認識、音声合成に対応しています。",
-      benchmarkTitle: "最適化前後の速度",
+        "OpenAI互換のApple Silicon向け推論サーバーです。Rust製のゲートウェイでHTTP、ストリーミング、キュー管理、キャンセルを処理し、MLX上のPythonワーカーでモデルを実行します。スケジューラ、Paged KVキャッシュ、Metalカーネルを独自に実装しており、チャット、音声認識、音声合成に対応しています。",
+      benchmarkTitle: "最適化前後のベンチマーク",
       columns: { model: "モデル", metric: "指標", before: "改善前", after: "改善後" },
-      metrics: { timePerToken: "1トークンあたりの時間", timeToFirstToken: "最初のトークンまで（3,725トークンのプロンプト）" },
+      metrics: { timePerToken: "1トークンあたりの時間", timeToFirstToken: "初回トークンまで（3,725トークンのプロンプト）" },
       install: "最新版をインストール",
     },
     projects: [
@@ -443,48 +443,48 @@ export const localeContent: Record<Locale, LocaleContent> = {
         name: "SecretGuard",
         url: repo("secret-guard"),
         description:
-          "Go製のコマンドラインツール。コード、git履歴、AIエージェントのログ、Dockerのメタデータから漏えいしたシークレットを見つけ、対処を支援します。",
+          "Go製のCLIツール。コード、git履歴、AIエージェントのログ、Dockerのメタデータから漏えいしたシークレットを検出し、対処を支援します。",
       },
       {
         name: "Kotoba",
         url: repo("japanese-flashcard"),
         description:
-          "ベトナム語話者のための日本語単語アプリ。先生がクラスと単語カードを作り、生徒は自分のスケジュールで復習します。",
+          "ベトナム語話者向けの日本語単語アプリ。先生がクラスと単語カードを作り、生徒が自分のペースで復習できます。",
       },
       {
         name: "House Checklist",
         url: repo("house-checklist"),
         description:
-          "日本での賃貸探しのためのアプリ。候補の整理、内見メモ、費用と通勤・移動時間による比較ができます。",
+          "日本での賃貸探し向けアプリ。候補物件の整理、内見メモ、費用や通勤時間での比較ができます。",
       },
       {
         name: "旅行プランナー",
         url: repo("travel-plan"),
         description:
-          "グループ旅行のためのライブ旅程表。コメント、変更の提案、費用の共有管理ができます。",
+          "グループ旅行向けの共有旅程アプリ。コメント、変更の提案、共通費用の管理ができます。",
       },
       {
         name: "Gmailアシスタント",
         url: repo("google-management"),
         description:
-          "Rust製のサービス。届いたメールを仕分けし、重要なものをMLX Air上のローカルモデルで要約してTelegramに通知します。",
+          "Rust製のメール管理サービス。届いたメールを仕分けし、重要なものをMLX Air上のローカルモデルで要約してTelegramに通知します。",
       },
       {
         name: "ベトナム語音声合成",
         description:
-          "卒業研究。自作のデータセットで5種類の方言音声を学習し、オンラインニュースを音声に変換するパイプラインを作りました。",
+          "卒業研究。自作のデータセットで5種類の方言音声を学習し、オンラインニュースを音声に変換するパイプラインを構築しました。",
       },
     ],
     openSource: {
       title: "オープンソース",
       intro:
-        "2025年に、C/C++製の推論エンジンllama.cppへ埋め込みモデルとリランキングモデルの対応を追加しました。GGUFへの変換と推論グラフの実装を担当しています。",
+        "2025年に llama.cpp へ埋め込みモデルとリランキングモデルの対応をコントリビュートし、GGUFへの変換と推論グラフの実装を行いました。",
       pullRequests: {
-        neobert: "NeoBERTに対応",
-        distilbert: "DistilBERTに対応",
+        neobert: "NeoBERTへの対応",
+        distilbert: "DistilBERTへの対応",
         bertRerank: "BERT系列分類モデルによるリランキング",
         geglu: "GEGLU活性化関数",
-        replicaSet: "テストコンテナでのMongoDBレプリカセット",
+        replicaSet: "MongoDBレプリカセット対応",
       },
       all: "llama.cppでマージされたプルリクエスト一覧",
     },
@@ -499,11 +499,11 @@ export const localeContent: Record<Locale, LocaleContent> = {
             { title: "AIエンジニア", period: "2025年10月〜2026年1月" },
           ],
           highlights: [
-            "文章と画像が混在する文書を扱う企業向けプラットフォーム「avatarin EMI」の開発チームを率いています。",
+            "テキストと画像が混在する文書を扱う企業向けプラットフォーム「avatarin EMI」の開発チームをリードしています。",
             "文書の解析からリランキングまでのパイプラインを構築し、キャッシュとクエリの絞り込みで検索処理を約25%削減しました。",
-            "質問応答と航空券予約のための対話エージェントを開発し、LLMの呼び出し回数を半分に減らしました。",
-            "Rust製トークナイザーを使ったモデレーションサービスを開発し、PythonのTritonサーバーの20倍のスループットを達成しました。",
-            "LLMサーバーのKVキャッシュ再利用を増やすため、リクエストのクラスタリングとルーティングを設計しました。",
+            "質問応答と航空券予約のためのガイド付き対話エージェントを開発し、LLMの呼び出し回数を半分に削減しました。",
+            "Rust製トークナイザーを用いたモデレーションサービスを開発し、PythonのTritonサーバー比で20倍のスループットを達成しました。",
+            "LLMサーバーのKVキャッシュ再利用を高めるため、リクエストのクラスタリングとルーティングを設計しました。",
           ],
         },
         {
@@ -511,8 +511,8 @@ export const localeContent: Record<Locale, LocaleContent> = {
           location: "東京",
           roles: [{ title: "ソフトウェアエンジニア", period: "2024年11月〜2025年9月" }],
           highlights: [
-            "社内文書向けの質問応答製品「ChatEI」と、エージェント型検索製品を開発しました。",
-            "検索の改善、llama.cppによる埋め込みの高速化、キャッシュにより、最初の応答までの時間を3.5秒から2.5秒に短縮しました。",
+            "社内文書向けの質問応答システム「ChatEI」と、エージェント型検索製品を開発しました。",
+            "検索の改善、llama.cppによる埋め込み処理の高速化、キャッシュ導入により、初回応答時間を3.5秒から2.5秒に短縮しました。",
           ],
         },
         {
@@ -521,7 +521,7 @@ export const localeContent: Record<Locale, LocaleContent> = {
           roles: [{ title: "AIエンジニア インターン", period: "2022年5月〜2023年9月" }],
           highlights: [
             "社内向けの納税者確認ツールを開発し、手作業の確認時間を83%削減しました。",
-            "テキストから人物が話す動画を生成するプラットフォームを試作しました。",
+            "テキストからトーキングヘッド動画を生成するプラットフォームのプロトタイプを開発しました。",
           ],
         },
       ],
@@ -532,7 +532,7 @@ export const localeContent: Record<Locale, LocaleContent> = {
     },
     about: {
       paragraphs: [
-        "スケジューラ、キャッシュ、カーネル、検索など、モデルと利用者の間にある層を主に手がけています。",
+        "スケジューラ、KVキャッシュ、カーネル、検索パイプラインなど、LLMの推論・サービング基盤を中心に開発しています。",
         "趣味はチェスとサッカーです。",
       ],
       facts: [
@@ -540,7 +540,7 @@ export const localeContent: Record<Locale, LocaleContent> = {
         { label: "語学", value: "英語（IELTS 7.0）、日本語（JLPT N3）" },
         { label: "推論", value: "MLX、Metal、llama.cpp、Triton、ONNX、PyTorch" },
         { label: "プログラミング", value: "Python、Rust、Go、C++、JavaScript" },
-        { label: "サービス", value: "FastAPI、Gin、Node.js、Docker" },
+        { label: "バックエンド", value: "FastAPI、Gin、Node.js、Docker" },
         { label: "データ", value: "PostgreSQL、MongoDB、MySQL、Milvus" },
       ],
     },

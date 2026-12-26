@@ -1,7 +1,7 @@
 ---
 locale: en
 title: "Batching in modern systems"
-description: When a batch should run, which requests can share it, and where the rest wait
+description: "How batching works in model serving: batch timing, compatibility rules, queues, and limits"
 pubDate: 2026-07-01
 tags: [AI, batching, optimization]
 draft: false
