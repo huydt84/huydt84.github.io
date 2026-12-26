@@ -169,7 +169,13 @@
   }
   /* Every list on the site shares this column line: name or date, then detail. */
   .row {
-    @apply grid gap-x-10 gap-y-1 md:grid-cols-[13rem_minmax(0,1fr)];
+    @apply relative grid gap-x-10 gap-y-1 md:grid-cols-[13rem_minmax(0,1fr)];
+  }
+  /* Stretches a row's one link over the whole row. */
+  .row-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 }
 
@@ -183,7 +189,7 @@
   --tw-prose-bullets: var(--muted-foreground);
   --tw-prose-hr: var(--border);
   --tw-prose-quotes: var(--foreground);
-  --tw-prose-quote-borders: var(--primary);
+  --tw-prose-quote-borders: var(--border);
   --tw-prose-captions: var(--muted-foreground);
   --tw-prose-code: var(--foreground);
   --tw-prose-th-borders: var(--border);

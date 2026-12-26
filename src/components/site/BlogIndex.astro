@@ -17,14 +17,14 @@ const posts = await getLocalizedBlogPosts(locale);
 ---
 
 <BaseLayout
-  title={`${ui.blog} | ${name}`}
+  title={`${ui.writing} | ${name}`}
   description={ui.blogDescription}
   canonical={localizePath("/blog", locale)}
   locale={locale}
 >
   <Header locale={locale} class="bg-muted" />
   <main id="content" class="page pb-24 pt-14">
-    <h1 class="text-4xl font-semibold tracking-[-0.02em]">{ui.blog}</h1>
+    <h1 class="text-4xl font-semibold tracking-[-0.02em]">{ui.writing}</h1>
     <p class="mb-12 mt-3 max-w-prose text-lg">{ui.blogDescription}</p>
     {posts.length > 0 ? <PostList posts={posts} locale={locale} headingLevel="h2" /> : <p>{ui.noPosts}</p>}
   </main>

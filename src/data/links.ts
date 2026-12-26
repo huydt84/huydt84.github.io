@@ -57,23 +57,32 @@ export const benchmarks: Benchmark[] = [
   },
 ];
 
+/** Newest first. */
 export const engineeringPosts = [
+  { title: "How to profile any MLX model on Apple Silicon", file: "2026-12-25-how-to-profile-llm-stt-tts-on-apple-silicon.md", date: "2026-12-25" },
   { title: "Decode performance retrospective: from 18.9 ms to 5.8 ms per token", file: "2026-11-22-decode-performance-retrospective.md", date: "2026-11-22" },
   { title: "Writing a paged decode attention kernel in Metal", file: "2026-11-22-paged-decode-attention-metal.md", date: "2026-11-22" },
   { title: "Prefix caching: radix trees vs. block hashes", file: "2026-11-22-prefix-caching-radix-vs-block-hash.md", date: "2026-11-22" },
-  { title: "How to profile any MLX model on Apple Silicon", file: "2026-12-25-how-to-profile-llm-stt-tts-on-apple-silicon.md", date: "2026-12-25" },
 ].map(({ title, file, date }) => ({ title, date: new Date(date), url: `${runtimeBlog}/${file}` }));
 
-/** Merged upstream. Descriptions live in i18n.ts under the same keys. */
+/** Merged upstream, newest first. Descriptions live in i18n.ts under the same keys. */
 export const pullRequests = [
-  { key: "neobert", project: "llama.cpp", url: llamaPull(14164), date: new Date("2025-06-16") },
-  { key: "distilbert", project: "llama.cpp", url: llamaPull(13907), date: new Date("2025-05-30") },
-  { key: "bertRerank", project: "llama.cpp", url: llamaPull(13858), date: new Date("2025-05-28") },
-  { key: "geglu", project: "llama.cpp", url: llamaPull(14074), date: new Date("2025-06-09") },
-  { key: "replicaSet", project: "testcontainers-python", url: "https://github.com/testcontainers/testcontainers-python/pull/1092", date: new Date("2026-08-26") },
+  {
+    project: "llama.cpp",
+    items: [
+      { key: "neobert", url: llamaPull(14164) },
+      { key: "geglu", url: llamaPull(14074) },
+      { key: "distilbert", url: llamaPull(13907) },
+      { key: "bertRerank", url: llamaPull(13858) },
+    ],
+    all: "https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr+is%3Amerged+author%3Ahuydt84",
+  },
+  {
+    project: "testcontainers-python",
+    items: [
+      { key: "replicaSet", url: "https://github.com/testcontainers/testcontainers-python/pull/1092" },
+    ],
+  },
 ] as const;
 
-export type PullRequestKey = (typeof pullRequests)[number]["key"];
-
-export const allLlamaPulls =
-  "https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr+is%3Amerged+author%3Ahuydt84";
+export type PullRequestKey = (typeof pullRequests)[number]["items"][number]["key"];

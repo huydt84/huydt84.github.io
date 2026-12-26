@@ -14,7 +14,7 @@ const { locale, class: className, languagePath = Astro.url.pathname } = Astro.pr
 const { name, ui } = getLocaleContent(locale);
 const home = localizePath("/", locale);
 const navItems = [
-  { href: `${home}#work`, label: ui.work },
+  { href: `${home}#projects`, label: ui.projects },
   { href: localizePath("/blog", locale), label: ui.writing },
   { href: `${home}#about`, label: ui.about },
 ];

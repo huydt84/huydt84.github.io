@@ -20,7 +20,7 @@ const { posts, locale, headingLevel: Heading = "h3" } = Astro.props;
       </time>
       <div>
         <Heading class="text-lg font-semibold leading-snug">
-          <a class="text-link" href={localizePath(`/blog/${getBlogSlug(post)}`, locale)}>{post.data.title}</a>
+          <a class="text-link row-link" href={localizePath(`/blog/${getBlogSlug(post)}`, locale)}>{post.data.title}</a>
         </Heading>
         <p class="mt-1 max-w-prose text-muted-foreground">{post.data.description}</p>
       </div>
