@@ -1,20 +1,21 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { getLocaleContent } from "../data/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/site/Footer.astro";
+import Header from "@/components/site/Header.astro";
+import { getLocaleContent } from "@/data/i18n";
 
-const copy = getLocaleContent("en");
+const { ui } = getLocaleContent("en");
 ---
 
-<BaseLayout title={copy.ui.notFoundTitle} description={copy.ui.notFoundBody} locale="en" siteName={copy.meta.siteTitle}>
-  <div class="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-4 text-center">
-    <h1 class="mb-4 text-6xl font-bold tracking-tight">404</h1>
-    <p class="mb-2 text-lg font-medium">{copy.ui.notFoundLead}</p>
-    <p class="mb-8 text-sm text-muted-foreground">{copy.ui.notFoundBody}</p>
-    <a
-      href="/"
-      class="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-    >
-      {copy.ui.backHome}
-    </a>
-  </div>
+<BaseLayout title={ui.notFoundTitle} description={ui.notFoundBody} locale="en">
+  <Header locale="en" class="bg-muted" languagePath="/" />
+  <main id="content" class="page py-20">
+    <h1 class="text-4xl font-semibold tracking-[-0.02em]">{ui.notFoundTitle}</h1>
+    <p class="mb-8 mt-3 text-lg">{ui.notFoundBody}</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      <li><a class="text-link" href="/">{ui.backHome}</a></li>
+      <li><a class="text-link" href="/blog">{ui.allPosts}</a></li>
+    </ul>
+  </main>
+  <Footer locale="en" />
 </BaseLayout>

@@ -1,65 +1,65 @@
 ---
+import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
-import Header from "../components/site/Header.astro";
-import GiscusComments from "../components/site/GiscusComments.astro";
+import Footer from "@/components/site/Footer.astro";
+import GiscusComments from "@/components/site/GiscusComments.astro";
+import Header from "@/components/site/Header.astro";
 import { getLocaleContent } from "@/data/i18n";
-import type { Locale } from "@/lib/locale";
+import { getBlogSlug } from "@/lib/blog";
+import { formatDate, localizePath, type Locale } from "@/lib/locale";
 
 export interface Props {
-  title: string;
-  description: string;
-  pubDate: Date;
-  tags?: string[];
-  slug: string;
+  post: CollectionEntry<"blog">;
   locale: Locale;
-  siteName?: string;
 }
 
-const { title, description, pubDate, tags, slug, locale, siteName } = Astro.props;
-const copy = getLocaleContent(locale);
-const canonical = locale === "en" ? `/blog/${slug}` : `/${locale}/blog/${slug}`;
+const { post, locale } = Astro.props;
+const { title, description, pubDate } = post.data;
+const { name, ui } = getLocaleContent(locale);
+const { Content, headings } = await render(post);
+const topLevel = Math.min(...headings.map((heading) => heading.depth));
+const sections = headings.filter((heading) => heading.depth === topLevel);
 ---
 
 <BaseLayout
-  title={`${title} — ${siteName ?? "huydt84"}`}
+  title={`${title} | ${name}`}
   description={description}
-  canonical={canonical}
+  canonical={localizePath(`/blog/${getBlogSlug(post)}`, locale)}
   locale={locale}
-  siteName={siteName}
 >
-  <Header locale={locale} variant="content" />
+  <Header locale={locale} class="bg-muted" />
 
-  <article class="mx-auto max-w-3xl px-4 pt-16">
-    <a href={locale === "en" ? "/blog" : `/${locale}/blog`} class="mb-8 inline-flex text-sm text-muted-foreground transition-colors hover:text-foreground">
-      &larr; {copy.ui.backToBlog}
-    </a>
-
-    <header class="mb-10">
-      <h1 class="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-      <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-        <time datetime={pubDate.toISOString()}>
-          {pubDate.toLocaleDateString(locale === "en" ? "en-US" : locale === "vi" ? "vi-VN" : "ja-JP", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })}
-        </time>
-        {tags && tags.length > 0 && (
-          <div class="flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <span class="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+  <main id="content" class="page pb-24 pt-12">
+    <header class="mb-10 max-w-[44rem]">
+      <p class="mb-4 flex flex-wrap gap-x-6 text-[0.9375rem] text-muted-foreground">
+        <a class="text-link" href={localizePath("/blog", locale)}>{ui.allPosts}</a>
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, locale)}</time>
+      </p>
+      <h1 class="text-[clamp(2rem,1.5rem+2vw,2.75rem)] font-semibold leading-[1.2] tracking-[-0.02em]">{title}</h1>
+      <p class="mt-4 text-lg text-muted-foreground">{description}</p>
     </header>
 
-    <div class="prose prose-sm max-w-none dark:prose-invert sm:prose-base">
-      <slot />
+    <div class="grid gap-x-16 lg:grid-cols-[minmax(0,44rem)_1fr]">
+      {sections.length > 1 && (
+        <nav class="mb-10 text-[0.9375rem] lg:order-last lg:mb-0" aria-labelledby="toc">
+          <div class="lg:sticky lg:top-8">
+            <p id="toc" class="mb-2 font-semibold">{ui.onThisPage}</p>
+            <ul class="space-y-1.5 leading-snug">
+              {sections.map((heading) => (
+                <li><a class="text-muted-foreground hover:text-primary" href={`#${heading.slug}`}>{heading.text}</a></li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )}
+      <div class="min-w-0">
+        <article class="prose max-w-none">
+          <Content />
+        </article>
+        <GiscusComments locale={locale} />
+      </div>
     </div>
-  </article>
+  </main>
 
-  <GiscusComments locale={locale} />
+  <Footer locale={locale} />
 </BaseLayout>

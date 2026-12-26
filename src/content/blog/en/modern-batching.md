@@ -1,7 +1,7 @@
 ---
 locale: en
 title: "Batching in modern systems"
-description: Batching in modern systems
+description: When a batch should run, which requests can share it, and where the rest wait
 pubDate: 2026-07-01
 tags: [AI, batching, optimization]
 draft: false

@@ -3,13 +3,18 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "katex/dist/katex.min.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/400-italic.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-sans: 'Be Vietnam Pro', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+    --color-prompt: var(--prompt);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,30 +56,30 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --background: #ffffff;
+    --foreground: #17231d;
+    --card: #ffffff;
+    --card-foreground: #17231d;
+    --popover: #ffffff;
+    --popover-foreground: #17231d;
+    --primary: #0b6b45;
+    --primary-foreground: #ffffff;
+    --secondary: #edf4f0;
+    --secondary-foreground: #17231d;
+    --muted: #edf4f0;
+    --muted-foreground: #52625a;
+    --accent: #dcebe2;
+    --accent-foreground: #17231d;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: #cfdcd4;
+    --input: #cfdcd4;
+    --ring: #0b6b45;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 0.375rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -83,27 +88,28 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --prompt: #a3d2b9;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: #12211a;
+    --foreground: #e6efe9;
+    --card: #12211a;
+    --card-foreground: #e6efe9;
+    --popover: #12211a;
+    --popover-foreground: #e6efe9;
+    --primary: #63c797;
+    --primary-foreground: #0c1812;
+    --secondary: #1b2e25;
+    --secondary-foreground: #e6efe9;
+    --muted: #1b2e25;
+    --muted-foreground: #a3b6ab;
+    --accent: #274135;
+    --accent-foreground: #e6efe9;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --border: #33493e;
+    --input: #33493e;
+    --ring: #63c797;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -117,16 +123,116 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+    --prompt: #2f7354;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  .dark input {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground flex min-h-dvh flex-col;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  /* Japanese has no spaces to balance on, so break at phrase boundaries. */
+  :lang(ja) :is(h1, h2, h3, p) {
+    word-break: auto-phrase;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+  .text-link {
+    @apply underline decoration-primary/40 decoration-1 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary;
+  }
+  /* Every list on the site shares this column line: name or date, then detail. */
+  .row {
+    @apply grid gap-x-10 gap-y-1 md:grid-cols-[13rem_minmax(0,1fr)];
+  }
+}
+
+/* Unlayered so these win over the typography plugin. */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--primary);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  line-height: 1.75;
+}
+.prose :where(h2, h3, h4) {
+  font-weight: 600;
+  scroll-margin-top: 1.5rem;
+}
+.prose :where(a) {
+  text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.prose :where(a:hover) {
+  color: var(--primary);
+}
+.prose :where(blockquote) {
+  font-style: normal;
+  font-weight: 400;
+}
+.prose :where(blockquote p)::before,
+.prose :where(blockquote p)::after,
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none;
+}
+.prose :where(:not(pre) > code) {
+  background: var(--muted);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+  font-weight: 400;
+}
+/* Positioned so KaTeX's hidden MathML copy is clipped with the equation. */
+.prose :where(.katex-display) {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.prose pre.astro-code {
+  border-radius: var(--radius-md);
+  background-color: var(--muted) !important;
+}
+.prose pre.astro-code,
+.prose pre.astro-code span {
+  color: var(--shiki-light);
+}
+.dark .prose pre.astro-code,
+.dark .prose pre.astro-code span {
+  color: var(--shiki-dark);
 }

@@ -1,26 +1,26 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
+import { getLocaleContent } from "@/data/i18n";
 import { localizePath, locales, toLanguageTag, type Locale, defaultLocale } from "@/lib/locale";
 
 export interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   image?: string;
   canonical?: string;
   locale?: Locale;
-  siteName?: string;
 }
 
 const {
-  title = site.title,
-  description = site.description,
+  title,
+  description,
   image = site.ogImage,
   canonical,
   locale = defaultLocale,
-  siteName = site.title,
 } = Astro.props;
 
+const copy = getLocaleContent(locale);
 const ogImage = image ? (image.startsWith("http") ? image : site.url + image) : undefined;
 const canonicalUrl = canonical ?? Astro.url.pathname;
 const fullUrl = site.url + canonicalUrl;
@@ -40,6 +40,7 @@ const alternateLinks = locales.map((candidate) => ({
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
 
+    <link rel="alternate" type="application/rss+xml" title={copy.meta.siteTitle} href={locale === "en" ? "/rss.xml" : `/${locale}/rss.xml`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={fullUrl} />
     {alternateLinks.map((alternate) => (
@@ -50,7 +51,7 @@ const alternateLinks = locales.map((candidate) => ({
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={fullUrl} />
-    <meta property="og:site_name" content={siteName} />
+    <meta property="og:site_name" content={copy.meta.siteTitle} />
     {ogImage && (
       <>
         <meta property="og:image" content={ogImage} />
@@ -82,11 +83,11 @@ const alternateLinks = locales.map((candidate) => ({
         window.__theme = theme;
       };
     </script>
-    <style>
-      html { scroll-behavior: smooth; }
-    </style>
   </head>
   <body>
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-md focus:bg-background focus:px-4 focus:py-2">
+      {copy.ui.skipToContent}
+    </a>
     <slot />
   </body>
 </html>

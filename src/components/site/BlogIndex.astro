@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getLocaleContent } from "@/data/i18n";
+import { getLocalizedBlogPosts } from "@/lib/blog";
+import { localizePath, type Locale } from "@/lib/locale";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import PostList from "./PostList.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { name, ui } = getLocaleContent(locale);
+const posts = await getLocalizedBlogPosts(locale);
+---
+
+<BaseLayout
+  title={`${ui.blog} | ${name}`}
+  description={ui.blogDescription}
+  canonical={localizePath("/blog", locale)}
+  locale={locale}
+>
+  <Header locale={locale} class="bg-muted" />
+  <main id="content" class="page pb-24 pt-14">
+    <h1 class="text-4xl font-semibold tracking-[-0.02em]">{ui.blog}</h1>
+    <p class="mb-12 mt-3 max-w-prose text-lg">{ui.blogDescription}</p>
+    {posts.length > 0 ? <PostList posts={posts} locale={locale} headingLevel="h2" /> : <p>{ui.noPosts}</p>}
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

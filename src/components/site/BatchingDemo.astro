@@ -1,0 +1,201 @@
+---
+import { getLocaleContent } from "@/data/i18n";
+import { fillTemplate, REQUEST_COUNT, schedules, SLOTS, statsAt, type BatchingMode } from "@/lib/batching";
+import { localizePath, type Locale } from "@/lib/locale";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { demo } = getLocaleContent(locale);
+const modes: BatchingMode[] = ["static", "continuous"];
+const initialMode: BatchingMode = "continuous";
+
+// Both modes share one time axis, so the faster schedule visibly ends earlier.
+const axis = Math.max(...modes.map((mode) => schedules[mode].steps));
+const percent = (steps: number, of = axis) => `${(steps / of) * 100}%`;
+
+const statusFor = (mode: BatchingMode) => {
+  const { steps } = schedules[mode];
+  return fillTemplate(demo.status, { step: steps, total: REQUEST_COUNT, ...statsAt(schedules[mode], steps) });
+};
+---
+
+<figure class="batching" data-status={demo.status}>
+  <figcaption class="mb-4 font-semibold">{demo.title}</figcaption>
+
+  <fieldset class="mb-5 flex flex-wrap gap-x-6 gap-y-2">
+    <legend class="sr-only">{demo.title}</legend>
+    {modes.map((mode) => (
+      <label class="flex cursor-pointer items-center gap-2">
+        <input
+          type="radio"
+          name="batching-mode"
+          value={mode}
+          checked={mode === initialMode}
+          autocomplete="off"
+          class="size-4 accent-primary"
+        />
+        {demo.modes[mode]}
+      </label>
+    ))}
+  </fieldset>
+
+  {modes.map((mode) => (
+    <div class="schedule" data-mode={mode}>
+      <div class="track" role="img" aria-label={`${demo.modes[mode]}: ${statusFor(mode)}`}>
+        {Array.from({ length: SLOTS }, (_, slot) => (
+          <div class="slot"><div class="bars">
+            {schedules[mode].bars
+              .filter((bar) => bar.slot === slot)
+              .map((bar) => {
+                const total = bar.prompt + bar.output + bar.held;
+                return (
+                  <div class="bar" style={{ left: percent(bar.start), width: percent(total) }}>
+                    <span class="prompt" style={{ width: percent(bar.prompt, total) }}>{bar.label}</span>
+                    <span class="output" style={{ width: percent(bar.output, total), "--n": bar.output }} />
+                    {bar.held > 0 && <span class="held" style={{ width: percent(bar.held, total) }} />}
+                  </div>
+                );
+              })}
+          </div></div>
+        ))}
+        <div class="playhead" hidden></div>
+      </div>
+      <p class="status mt-4 min-h-[3.3em] tabular-nums">{statusFor(mode)}</p>
+    </div>
+  ))}
+
+  <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+    <li class="key"><span class="prompt"></span>{demo.legend.prompt}</li>
+    <li class="key"><span class="output"></span>{demo.legend.output}</li>
+    <li class="key"><span class="held"></span>{demo.legend.held}</li>
+  </ul>
+  <p class="mt-3 max-w-prose text-sm text-muted-foreground">{demo.note}</p>
+  <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+    <a class="text-link" href={localizePath("/blog/modern-batching", locale)}>{demo.learnMore}</a>
+    <button type="button" class="replay text-link cursor-pointer" hidden>{demo.replay}</button>
+  </p>
+</figure>
+
+<style>
+  .schedule {
+    display: none;
+  }
+  .batching:has(input[value="static"]:checked) .schedule[data-mode="static"],
+  .batching:has(input[value="continuous"]:checked) .schedule[data-mode="continuous"] {
+    display: block;
+  }
+  .track {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .slot {
+    position: relative;
+    height: 2.25rem;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--accent);
+  }
+  /* Only steps up to the playhead are shown, so the schedule appears as it runs. */
+  .bars {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--now, 100%)) 0 0);
+  }
+  .bar {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    border-right: 2px solid var(--muted);
+  }
+  .prompt {
+    background: var(--prompt);
+    color: var(--foreground);
+  }
+  .bar .prompt {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .output {
+    background: var(--primary);
+  }
+  /* One tick per generated token. */
+  .bar .output {
+    background-image: linear-gradient(to left, var(--muted) 1px, transparent 1px);
+    background-size: calc(100% / var(--n)) 100%;
+  }
+  .held {
+    background: repeating-linear-gradient(135deg, var(--muted-foreground) 0 1px, var(--muted) 1px 6px);
+  }
+  .playhead {
+    position: absolute;
+    inset-block: 0;
+    left: var(--now);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--foreground);
+  }
+  .key {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .key span {
+    width: 1rem;
+    height: 0.75rem;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  import { fillTemplate, REQUEST_COUNT, schedules, statsAt, type BatchingMode } from "@/lib/batching";
+
+  const STEP_MS = 110;
+  const axis = Math.max(...Object.values(schedules).map((schedule) => schedule.steps));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const figure of document.querySelectorAll<HTMLElement>(".batching")) {
+    const template = figure.dataset.status ?? "";
+    const replay = figure.querySelector<HTMLButtonElement>(".replay")!;
+    let timer: number | undefined;
+
+    const play = () => {
+      window.clearInterval(timer);
+      const mode = figure.querySelector<HTMLInputElement>("input:checked")!.value as BatchingMode;
+      const schedule = schedules[mode];
+      const panel = figure.querySelector<HTMLElement>(`.schedule[data-mode="${mode}"]`)!;
+      const track = panel.querySelector<HTMLElement>(".track")!;
+      const playhead = panel.querySelector<HTMLElement>(".playhead")!;
+      const status = panel.querySelector<HTMLElement>(".status")!;
+
+      const show = (step: number) => {
+        const finished = step >= schedule.steps;
+        track.style.setProperty("--now", finished ? "100%" : `${(step / axis) * 100}%`);
+        playhead.hidden = finished;
+        status.textContent = fillTemplate(template, { step, total: REQUEST_COUNT, ...statsAt(schedule, step) });
+        if (finished) window.clearInterval(timer);
+      };
+
+      if (reduceMotion.matches) {
+        show(schedule.steps);
+        return;
+      }
+      let step = 0;
+      show(step);
+      timer = window.setInterval(() => show(++step), STEP_MS);
+    };
+
+    figure.addEventListener("change", play);
+    replay.addEventListener("click", play);
+    replay.hidden = reduceMotion.matches;
+    play();
+  }
+</script>

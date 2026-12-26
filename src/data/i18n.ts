@@ -1,27 +1,22 @@
 import type { Locale } from "@/lib/locale";
+import type { Benchmark, PullRequestKey } from "./links";
 
-export interface WorkItem {
+export interface ProjectItem {
   name: string;
   description: string;
+  url?: string;
 }
 
 export interface ExperienceItem {
   company: string;
-  role: string;
   location: string;
-  period: string;
+  roles: { title: string; period: string }[];
   highlights: string[];
 }
 
-export interface SocialItem {
+export interface FactItem {
   label: string;
-  url: string;
-  icon: string;
-}
-
-export interface SkillGroup {
-  category: string;
-  items: string[];
+  value: string;
 }
 
 export interface LocaleContent {
@@ -29,557 +24,557 @@ export interface LocaleContent {
     siteTitle: string;
     siteDescription: string;
   };
+  name: string;
   ui: {
     home: string;
     blog: string;
     about: string;
     work: string;
-    experience: string;
-    skills: string;
     writing: string;
     language: string;
     theme: string;
-    openMenu: string;
-    closeMenu: string;
-    viewWork: string;
-    readBlog: string;
-    selectedTechnicalWork: string;
-    technicalWriting: string;
-    blogComingSoon: string;
-    viewAllPosts: string;
-    noPosts: string;
-    aboutSection: string;
+    skipToContent: string;
+    email: string;
+    sourceCode: string;
+    onThisPage: string;
     comments: string;
-    backToBlog: string;
+    allPosts: string;
+    noPosts: string;
     backHome: string;
-    blogIndexDescription: string;
-    blogIndexTitle: string;
-    blogLead: string;
+    blogDescription: string;
     notFoundTitle: string;
-    notFoundLead: string;
     notFoundBody: string;
     commentsNotConfigured: string;
-    copyright: string;
   };
   hero: {
     headline: string;
-    tagline: string;
-    location: string;
+    intro: string;
   };
-  about: string[];
-  selectedWork: WorkItem[];
-  experiences: ExperienceItem[];
-  skills: SkillGroup[];
-  socials: SocialItem[];
+  demo: {
+    title: string;
+    modes: { static: string; continuous: string };
+    /** Placeholders: {step} {done} {total} {busy} */
+    status: string;
+    legend: { prompt: string; output: string; held: string };
+    note: string;
+    learnMore: string;
+    replay: string;
+  };
+  mlxAir: {
+    description: string;
+    benchmarkTitle: string;
+    columns: { model: string; metric: string; before: string; after: string };
+    metrics: Record<Benchmark["metric"], string>;
+    install: string;
+  };
+  projects: { title: string; items: ProjectItem[] }[];
+  openSource: {
+    title: string;
+    intro: string;
+    pullRequests: Record<PullRequestKey, string>;
+    all: string;
+  };
+  experience: { title: string; items: ExperienceItem[] };
+  writing: { engineeringTitle: string; engineeringAll: string };
+  about: { paragraphs: string[]; facts: FactItem[] };
 }
+
+const repo = (name: string) => `https://github.com/huydt84/${name}`;
 
 export const localeContent: Record<Locale, LocaleContent> = {
   en: {
     meta: {
-      siteTitle: "Dinh Trong Huy - AI Engineer",
+      siteTitle: "Dinh Trong Huy, AI engineer",
       siteDescription:
-        "AI Engineer focused on LLM inference, serving, batching, retrieval systems, and production AI infrastructure.",
+        "Dinh Trong Huy leads an AI team at avatarin in Tokyo and builds MLX Air, an inference server for Apple Silicon.",
     },
+    name: "Dinh Trong Huy",
     ui: {
       home: "Home",
       blog: "Blog",
       about: "About",
       work: "Work",
-      experience: "Experience",
-      skills: "Skills",
       writing: "Writing",
       language: "Language",
-      theme: "Theme",
-      openMenu: "Open menu",
-      closeMenu: "Close menu",
-      viewWork: "View Work",
-      readBlog: "Read Blog",
-      selectedTechnicalWork: "Selected Technical Work",
-      technicalWriting: "Technical Writing",
-      blogComingSoon: "Blog posts coming soon.",
-      viewAllPosts: "View all posts",
-      noPosts: "No blog posts yet.",
-      aboutSection: "About",
+      theme: "Switch between light and dark",
+      skipToContent: "Skip to content",
+      email: "Email",
+      sourceCode: "Source code",
+      onThisPage: "On this page",
       comments: "Comments",
-      backToBlog: "Back to Blog",
-      backHome: "Back to Home",
-      blogIndexDescription: "Blog posts about AI, software engineering, and technology.",
-      blogIndexTitle: "Blog",
-      blogLead: "Thoughts on AI, software engineering, and technology.",
-      notFoundTitle: "404 - Page Not Found",
-      notFoundLead: "Page not found",
-      notFoundBody: "The page you are looking for does not exist or has been moved.",
-      commentsNotConfigured: "Comments are not yet configured.",
-      copyright: "All rights reserved.",
+      allPosts: "All posts",
+      noPosts: "No posts yet.",
+      backHome: "Go to the homepage",
+      blogDescription: "Notes on how language models are served: caching, batching and memory.",
+      notFoundTitle: "This page doesn’t exist",
+      notFoundBody: "The address may be mistyped, or the page may have moved.",
+      commentsNotConfigured: "Comments are not set up yet.",
     },
     hero: {
-      headline: "AI Engineer building LLM inference and production AI systems.",
-      tagline:
-        "Focused on LLM serving, batching, retrieval systems, KV-cache optimization, and performance-oriented backend infrastructure.",
-      location: "Japan",
+      headline: "I’m Huy. I make language models run faster.",
+      intro:
+        "I lead a team of four engineers at avatarin in Tokyo, building document search and conversational AI. Outside work I write MLX Air, an inference server for Apple Silicon Macs.",
     },
-    about: [
-      "I am a passionate and results-oriented AI Engineer with a Bachelor's degree in Information Technology from Hanoi University of Science and Technology (GPA 3.5). I have a strong interest in AI and machine learning, with hands-on experience building chatbots, optimizing model inference, and contributing to open-source repos such as llama.cpp.",
-      "I enjoy solving complex problems and building end-to-end systems, from data crawling and model training to deployment and UI development. My goal is to use technology to create efficient, practical, and impactful solutions.",
-    ],
-    selectedWork: [
+    demo: {
+      title: "Twelve requests sharing four GPU slots",
+      modes: { static: "Static batching", continuous: "Continuous batching" },
+      status: "{done} of {total} requests finished after {step} steps. Slots busy {busy}% of the time.",
+      legend: { prompt: "Reading the prompt", output: "Writing tokens", held: "Waiting for the batch to end" },
+      note: "Simplified: each request spends two steps on its prompt, then writes one token per step.",
+      learnMore: "Read how batching works",
+      replay: "Replay",
+    },
+    mlxAir: {
+      description:
+        "An OpenAI-compatible inference server for Apple Silicon. A Rust gateway handles HTTP, streaming, queueing and cancellation. A Python worker runs the model on MLX, with its own scheduler, paged KV cache and Metal kernels. It serves chat, speech-to-text and text-to-speech.",
+      benchmarkTitle: "What the optimization work changed (lower is better)",
+      columns: { model: "Model", metric: "Measured", before: "Before", after: "After" },
+      metrics: { timePerToken: "Time per token", timeToFirstToken: "First token, 3,725-token prompt" },
+      install: "Install the latest release",
+    },
+    projects: [
       {
-        name: "avatarin EMI",
-        description:
-          "Enterprise AI platform for RAG and conversational AI, with multimodal document processing, advanced semantic retrieval, flow-guided agents, text/image moderation, and model serving optimization.",
-      },
-      {
-        name: "ChatEI / Enterprise Document QA",
-        description:
-          "Enterprise document QA and intelligent search product with agent-based retrieval and large-scale multimodal document processing",
-      },
-      {
-        name: "MLX Server Runtime",
-        description:
-          "Personal LLM serving runtime for Apple Silicon, focused on low-overhead inference with Rust-frontend, with support for image input, SSE streaming, backpressure, Prometheus telemetry, Worker supervision, continuous batching scheduler, comes with benchmark suite.",
-      },
-      {
-        name: "End-to-End Vietnamese Text-to-Speech System",
-        description:
-          "Vietnamese TTS system with dialect-specific models trained on self-curated dataset, ONNX deployment, containerization, and automated news-fetching news-to-audio generation",
-      },
-      {
-        name: "Taxpayer Verification Tool",
-        description:
-          "Internal taxpayer verification automation tool with document upload, data extraction and CAPTCHA recognition.",
-      },
-    ],
-    experiences: [
-      {
-        company: "avatarin",
-        role: "AI Engineer",
-        location: "Tokyo, Japan",
-        period: "Oct 2025 - Present",
-        highlights: [
-          "Led a team of four engineers building production RAG and conversational AI systems.",
-          "Built document processing and retrieval pipelines with parsing, chunking, vector indexing, semantic search, reranking, caching, and query filtering.",
-          "Optimized LLM-harness components including prefix-caching context, request clustering for KV-cache reuse, two-layer moderation service.",
+        title: "At work",
+        items: [
+          {
+            name: "avatarin EMI",
+            description:
+              "Enterprise platform for document search and conversational AI. It handles mixed text and image documents, guided agents, and text and image moderation.",
+          },
+          {
+            name: "ChatEI",
+            description:
+              "Question answering over company documents, built at Brains Technology, with agents that plan their own searches.",
+          },
         ],
       },
       {
-        company: "Brains Technology",
-        role: "Software Engineer",
-        location: "Tokyo, Japan",
-        period: "Nov 2024 - Sep 2025",
-        highlights: [
-          "Built enterprise RAG products including ChatEI, document QA, and agent-based search workflows.",
-          "Reduced first-response latency from 3.5s to 2.5s through search optimization, embedding inference acceleration with llama.cpp, and caching.",
-          "Contributed to backend services and UI development where needed.",
-        ],
-      },
-      {
-        company: "llama.cpp",
-        role: "Open-Source Collaborator",
-        location: "Remote",
-        period: "May 2025 - Aug 2025",
-        highlights: [
-          "Contributed to llama.cpp, a popular open-source C/C++ LLM inference engine with around 100k GitHub stars.",
-          "Added support for new embedding and ranking models by converting them to GGUF format and implementing their inference graphs.",
-        ],
-      },
-      {
-        company: "Sun Asterisk Vietnam",
-        role: "AI Engineer Internship",
-        location: "Hanoi, Vietnam",
-        period: "May 2022 - Sep 2023",
-        highlights: [
-          "Built an internal taxpayer verification tool with automated document upload and data extraction.",
-          "Trained a deep learning model to bypass CAPTCHA on the official taxpayer portal, achieving 93% accuracy and reducing manual verification time by 83%.",
-          "Developed a proof-of-concept platform for generating talking-head videos from text using SadTalker and Tacotron2.",
+        title: "On my own",
+        items: [
+          {
+            name: "SecretGuard",
+            url: repo("secret-guard"),
+            description:
+              "Command-line tool in Go that finds leaked secrets in code, git history, AI agent logs and Docker metadata, then helps you clean them up.",
+          },
+          {
+            name: "Kotoba",
+            url: repo("japanese-flashcard"),
+            description:
+              "Japanese vocabulary app for Vietnamese speakers. Teachers create classes and flashcards; students review on a personal schedule.",
+          },
+          {
+            name: "Gmail assistant",
+            url: repo("google-management"),
+            description:
+              "Rust service that sorts incoming mail, summarizes what matters with a local model on MLX Air, and messages me on Telegram.",
+          },
+          {
+            name: "Vietnamese text-to-speech",
+            description:
+              "Graduation thesis: five regional voices trained on a dataset I built, and a pipeline that turns online news into audio.",
+          },
         ],
       },
     ],
-    skills: [
-      {
-        category: "LLM Serving",
-        items: ["MLX", "llama.cpp", "LLM Inference", "Triton"],
+    openSource: {
+      title: "Open source",
+      intro:
+        "In 2025 I added embedding and reranking models to llama.cpp, a C/C++ inference engine, by converting them to GGUF and writing their inference graphs.",
+      pullRequests: {
+        neobert: "Support for NeoBERT",
+        distilbert: "Support for DistilBERT",
+        bertRerank: "Reranking with BERT sequence classifiers",
+        geglu: "GEGLU activation function",
+        replicaSet: "MongoDB replica sets in test containers",
       },
-      {
-        category: "Database",
-        items: ["MongoDB", "PostgreSQL", "MySQL", "Milvus"],
-      },
-      {
-        category: "Language",
-        items: ["Python", "Golang", "C++", "JavaScript", "Flutter"],
-      },
-      {
-        category: "Backend",
-        items: ["FastAPI", "Gin Gonic", "Node.js"],
-      },
-      {
-        category: "Infra",
-        items: ["Docker", "Git"],
-      },
-      {
-        category: "ML",
-        items: ["PyTorch", "ONNX", "TensorFlow"],
-      },
-    ],
-    socials: [
-      {
-        label: "Email",
-        url: "mailto:viethuy061002@gmail.com",
-        icon: "envelope",
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/huydt84",
-        icon: "github",
-      },
-      {
-        label: "LinkedIn",
-        url: "https://www.linkedin.com/in/huydt84",
-        icon: "linkedin",
-      },
-      {
-        label: "CV",
-        url: "/CV_06032026.pdf",
-        icon: "file-pdf",
-      },
-    ],
+      all: "All my merged llama.cpp pull requests",
+    },
+    experience: {
+      title: "Experience",
+      items: [
+        {
+          company: "avatarin",
+          location: "Tokyo",
+          roles: [
+            { title: "AI Team Lead", period: "Jan 2026 to now" },
+            { title: "AI Engineer", period: "Oct 2025 to Jan 2026" },
+          ],
+          highlights: [
+            "Lead four engineers building document search and conversational AI in production.",
+            "Built the document pipeline from parsing to reranking, and cut search operations by about 25% with caching and query filtering.",
+            "Built guided agents for Q&A and flight booking, and halved the number of LLM calls they make.",
+            "Wrote a moderation service with a Rust tokenizer that handles 20 times the throughput of the Python Triton server.",
+            "Designed request clustering and routing so LLM servers reuse more of their KV cache.",
+          ],
+        },
+        {
+          company: "Brains Technology",
+          location: "Tokyo",
+          roles: [{ title: "Software Engineer", period: "Nov 2024 to Sep 2025" }],
+          highlights: [
+            "Built ChatEI and an agent-based search product for enterprise documents.",
+            "Cut time to first response from 3.5 s to 2.5 s with faster search, llama.cpp embeddings and caching.",
+          ],
+        },
+        {
+          company: "Sun Asterisk Vietnam",
+          location: "Hanoi",
+          roles: [{ title: "AI Engineer Intern", period: "May 2022 to Sep 2023" }],
+          highlights: [
+            "Built an internal taxpayer verification tool that cut manual checking time by 83%.",
+            "Prototyped a platform that turns text into talking-head videos.",
+          ],
+        },
+      ],
+    },
+    writing: {
+      engineeringTitle: "Engineering notes from MLX Air",
+      engineeringAll: "All MLX Air posts",
+    },
+    about: {
+      paragraphs: [
+        "I studied information technology at Hanoi University of Science and Technology and have worked in Tokyo since November 2024. Most of my time goes into the layer between a model and the people using it: schedulers, caches, kernels and retrieval.",
+        "Away from the keyboard I play chess and football.",
+      ],
+      facts: [
+        { label: "Education", value: "Bachelor’s in Information Technology, Hanoi University of Science and Technology, 2024. GPA 3.5." },
+        { label: "Languages", value: "English (IELTS 7.0) and Japanese (JLPT N3)" },
+        { label: "Inference", value: "MLX, Metal, llama.cpp, Triton, ONNX, PyTorch" },
+        { label: "Programming", value: "Python, Rust, Go, C++, JavaScript" },
+        { label: "Services", value: "FastAPI, Gin, Node.js, Docker" },
+        { label: "Data", value: "PostgreSQL, MongoDB, MySQL, Milvus" },
+      ],
+    },
   },
   vi: {
     meta: {
-      siteTitle: "Dinh Trong Huy - Kỹ sư AI",
+      siteTitle: "Đinh Trọng Huy, kỹ sư AI",
       siteDescription:
-        "Kỹ sư AI tập trung vào suy luận LLM, LLM serving, batching, hệ thống truy xuất và hạ tầng AI trong môi trường production.",
+        "Đinh Trọng Huy dẫn dắt nhóm AI tại avatarin ở Tokyo và phát triển MLX Air, inference server cho Apple Silicon.",
     },
+    name: "Đinh Trọng Huy",
     ui: {
       home: "Trang chủ",
       blog: "Blog",
       about: "Giới thiệu",
       work: "Dự án",
-      experience: "Kinh nghiệm",
-      skills: "Kỹ năng",
       writing: "Bài viết",
       language: "Ngôn ngữ",
-      theme: "Giao diện",
-      openMenu: "Mở menu",
-      closeMenu: "Đóng menu",
-      viewWork: "Xem nội dung",
-      readBlog: "Đọc blog",
-      selectedTechnicalWork: "Dự án chuyên môn",
-      technicalWriting: "Bài viết kỹ thuật",
-      blogComingSoon: "Bài viết sẽ sớm ra mắt.",
-      viewAllPosts: "Xem tất cả bài viết",
-      noPosts: "Chưa có bài viết nào.",
-      aboutSection: "Giới thiệu",
+      theme: "Chuyển giao diện sáng/tối",
+      skipToContent: "Đến nội dung chính",
+      email: "Email",
+      sourceCode: "Mã nguồn",
+      onThisPage: "Trong bài này",
       comments: "Bình luận",
-      backToBlog: "Quay lại blog",
-      backHome: "Quay về trang chủ",
-      blogIndexDescription: "Các bài viết về AI, kỹ thuật phần mềm và công nghệ.",
-      blogIndexTitle: "Blog",
-      blogLead: "Những chia sẻ về AI, kỹ thuật phần mềm và công nghệ.",
-      notFoundTitle: "404 - Không tìm thấy trang",
-      notFoundLead: "Không tìm thấy trang",
-      notFoundBody: "Trang bạn đang tìm kiếm không tồn tại hoặc đã được chuyển đi.",
-      commentsNotConfigured: "Phần bình luận chưa được cấu hình.",
-      copyright: "Mọi quyền được bảo lưu.",
+      allPosts: "Tất cả bài viết",
+      noPosts: "Chưa có bài viết nào.",
+      backHome: "Về trang chủ",
+      blogDescription: "Ghi chép về cách vận hành mô hình ngôn ngữ: cache, batching và bộ nhớ.",
+      notFoundTitle: "Trang này không tồn tại",
+      notFoundBody: "Có thể địa chỉ bị gõ sai hoặc trang đã được chuyển đi.",
+      commentsNotConfigured: "Phần bình luận chưa được thiết lập.",
     },
     hero: {
-      headline: "Kỹ sư AI xây dựng hệ thống suy luận LLM và hệ thống AI cho môi trường production.",
-      tagline:
-        "Tập trung vào LLM serving, batching, hệ thống truy xuất, tối ưu KV-cache và hạ tầng backend hiệu năng cao.",
-      location: "Nhật Bản",
+      headline: "Tôi là Huy. Tôi giúp mô hình ngôn ngữ chạy nhanh hơn.",
+      intro:
+        "Tôi dẫn dắt nhóm bốn kỹ sư tại avatarin ở Tokyo, xây dựng hệ thống tìm kiếm tài liệu và AI hội thoại. Ngoài giờ làm, tôi viết MLX Air, một inference server cho máy Mac dùng Apple Silicon.",
     },
-    about: [
-      "Tôi là một kỹ sư AI đam mê công nghệ và định hướng kết quả, có bằng Cử nhân Công nghệ Thông tin tại Đại học Bách khoa Hà Nội (GPA 3.5). Tôi đặc biệt quan tâm đến AI và machine learning, với kinh nghiệm thực tế trong việc xây dựng chatbot, tối ưu suy luận mô hình và đóng góp cho các dự án mã nguồn mở như llama.cpp.",
-      "Tôi thích giải các bài toán phức tạp và xây dựng hệ thống end-to-end, từ thu thập dữ liệu, huấn luyện mô hình đến triển khai và phát triển giao diện. Mục tiêu của tôi là dùng công nghệ để tạo ra những giải pháp hiệu quả, thiết thực và có tác động rõ ràng.",
-    ],
-    selectedWork: [
+    demo: {
+      title: "Mười hai request dùng chung bốn slot GPU",
+      modes: { static: "Static batching", continuous: "Continuous batching" },
+      status: "{done}/{total} request hoàn thành sau {step} bước. Các slot bận {busy}% thời gian.",
+      legend: { prompt: "Đọc prompt", output: "Sinh token", held: "Chờ cả batch kết thúc" },
+      note: "Mô hình đơn giản hóa: mỗi request mất hai bước để đọc prompt, sau đó sinh một token mỗi bước.",
+      learnMore: "Đọc về cách batching hoạt động",
+      replay: "Chạy lại",
+    },
+    mlxAir: {
+      description:
+        "Inference server cho Apple Silicon, tương thích với API của OpenAI. Gateway viết bằng Rust lo HTTP, streaming, hàng đợi và hủy request. Worker Python chạy mô hình trên MLX với scheduler, paged KV cache và Metal kernel riêng. Hỗ trợ chat, chuyển giọng nói thành văn bản và ngược lại.",
+      benchmarkTitle: "Kết quả của quá trình tối ưu (càng thấp càng tốt)",
+      columns: { model: "Mô hình", metric: "Chỉ số", before: "Trước", after: "Sau" },
+      metrics: { timePerToken: "Thời gian mỗi token", timeToFirstToken: "Token đầu tiên, prompt 3.725 token" },
+      install: "Cài bản mới nhất",
+    },
+    projects: [
       {
-        name: "avatarin EMI",
-        description:
-          "Nền tảng AI doanh nghiệp cho RAG và AI hội thoại, với xử lý tài liệu đa phương thức, truy xuất ngữ nghĩa nâng cao, flow-guided agent, moderation văn bản/hình ảnh và tối ưu model serving.",
-      },
-      {
-        name: "ChatEI / Hỏi đáp tài liệu doanh nghiệp",
-        description:
-          "Sản phẩm hỏi đáp tài liệu và tìm kiếm thông minh cho doanh nghiệp, với truy xuất dựa trên agent và xử lý tài liệu đa phương thức quy mô lớn",
-      },
-      {
-        name: "MLX Server Runtime",
-        description:
-          "LLM serving runtime cá nhân cho Apple Silicon, tập trung vào suy luận low-overhead với Rust frontend, hỗ trợ đầu vào hình ảnh, SSE streaming, backpressure, Prometheus telemetry, worker supervision, continuous batching scheduler, đi kèm với benchmark suite.",
-      },
-      {
-        name: "Hệ thống chuyển văn bản tiếng Việt thành giọng nói end-to-end",
-        description:
-          "Hệ thống TTS tiếng Việt với các mô hình theo vùng miền được huấn luyện trên bộ dữ liệu tự thu thập và gán nhãn, triển khai ONNX, container hóa và tự động lấy tin tức để chuyển thành audio",
-      },
-      {
-        name: "Công cụ xác minh người nộp thuế",
-        description:
-          "Công cụ tự động hóa nội bộ để xác minh người nộp thuế, hỗ trợ tự động upload tài liệu, trích xuất dữ liệu và nhận dạng CAPTCHA.",
-      },
-    ],
-    experiences: [
-      {
-        company: "avatarin",
-        role: "AI Engineer",
-        location: "Tokyo, Japan",
-        period: "Oct 2025 - Present",
-        highlights: [
-          "Dẫn dắt nhóm 4 kỹ sư xây dựng hệ thống RAG và hội thoại AI cho môi trường sản xuất.",
-          "Xây dựng pipeline xử lý và truy xuất tài liệu gồm parsing, chunking, vector indexing, semantic search, reranking, caching và query filtering.",
-          "Tối ưu các thành phần LLM-serving gồm request clustering, tái sử dụng KV-cache, moderation và Rust tokenizer sidecar đạt throughput cao gấp 20 lần so với baseline Python.",
+        title: "Tại công ty",
+        items: [
+          {
+            name: "avatarin EMI",
+            description:
+              "Nền tảng tìm kiếm tài liệu và AI hội thoại cho doanh nghiệp. Hệ thống xử lý tài liệu gồm cả văn bản lẫn hình ảnh, agent theo kịch bản, và kiểm duyệt văn bản, hình ảnh.",
+          },
+          {
+            name: "ChatEI",
+            description:
+              "Sản phẩm hỏi đáp trên tài liệu doanh nghiệp, làm tại Brains Technology, với agent tự lên kế hoạch tìm kiếm.",
+          },
         ],
       },
       {
-        company: "Brains Technology",
-        role: "Software Engineer",
-        location: "Tokyo, Japan",
-        period: "Nov 2024 - Sep 2025",
-        highlights: [
-          "Xây dựng các sản phẩm RAG cho doanh nghiệp, bao gồm ChatEI, hệ thống hỏi đáp tài liệu và quy trình tìm kiếm dựa trên agent.",
-          "Giảm độ trễ phản hồi đầu tiên từ 3.5s xuống 2.5s thông qua tối ưu search, tăng tốc embedding inference bằng llama.cpp và caching.",
-          "Đóng góp vào các dịch vụ backend và phát triển giao diện khi cần thiết.",
-        ],
-      },
-      {
-        company: "llama.cpp",
-        role: "Open-Source Collaborator",
-        location: "Remote",
-        period: "May 2025 - Aug 2025",
-        highlights: [
-          "Đóng góp cho llama.cpp, một LLM inference engine C/C++ mã nguồn mở phổ biến với khoảng 100 nghìn GitHub stars.",
-          "Thêm hỗ trợ cho các mô hình embedding và ranking mới bằng cách chuyển chúng sang định dạng GGUF và triển khai các đồ thị suy luận.",
-        ],
-      },
-      {
-        company: "Sun Asterisk Vietnam",
-        role: "AI Engineer Internship",
-        location: "Hanoi, Vietnam",
-        period: "May 2022 - Sep 2023",
-        highlights: [
-          "Xây dựng công cụ xác minh người nộp thuế nội bộ với tính năng tự động tải lên tài liệu và trích xuất dữ liệu.",
-          "Huấn luyện mô hình deep learning để vượt CAPTCHA trên cổng thuế chính thức, đạt độ chính xác 93% và giảm 83% thời gian xác minh thủ công.",
-          "Phát triển nền tảng proof-of-concept tạo video talking-head từ văn bản bằng SadTalker và Tacotron2.",
+        title: "Dự án cá nhân",
+        items: [
+          {
+            name: "SecretGuard",
+            url: repo("secret-guard"),
+            description:
+              "Công cụ dòng lệnh viết bằng Go, tìm secret bị lộ trong mã nguồn, lịch sử git, log của AI agent và metadata của Docker, rồi hỗ trợ xử lý.",
+          },
+          {
+            name: "Kotoba",
+            url: repo("japanese-flashcard"),
+            description:
+              "Ứng dụng học từ vựng tiếng Nhật cho người Việt. Giáo viên tạo lớp và flashcard, học sinh ôn theo lịch riêng.",
+          },
+          {
+            name: "Trợ lý Gmail",
+            url: repo("google-management"),
+            description:
+              "Dịch vụ viết bằng Rust, phân loại thư đến, tóm tắt thư quan trọng bằng mô hình chạy cục bộ trên MLX Air và nhắn cho tôi qua Telegram.",
+          },
+          {
+            name: "Chuyển văn bản tiếng Việt thành giọng nói",
+            description:
+              "Đồ án tốt nghiệp: năm giọng vùng miền huấn luyện trên bộ dữ liệu tự xây dựng, cùng pipeline chuyển tin tức trên mạng thành audio.",
+          },
         ],
       },
     ],
-    skills: [
-      {
-        category: "LLM Serving",
-        items: ["MLX", "llama.cpp", "LLM Inference", "Triton"],
+    openSource: {
+      title: "Mã nguồn mở",
+      intro:
+        "Năm 2025, tôi thêm các mô hình embedding và reranking vào llama.cpp, một inference engine viết bằng C/C++, bằng cách chuyển chúng sang GGUF và viết đồ thị suy luận.",
+      pullRequests: {
+        neobert: "Hỗ trợ NeoBERT",
+        distilbert: "Hỗ trợ DistilBERT",
+        bertRerank: "Reranking bằng BERT phân loại chuỗi",
+        geglu: "Hàm kích hoạt GEGLU",
+        replicaSet: "MongoDB replica set trong test container",
       },
-      {
-        category: "Database",
-        items: ["MongoDB", "PostgreSQL", "MySQL", "Milvus"],
-      },
-      {
-        category: "Language",
-        items: ["Python", "Golang", "C++", "JavaScript", "Flutter"],
-      },
-      {
-        category: "Backend",
-        items: ["FastAPI", "Gin Gonic", "Node.js"],
-      },
-      {
-        category: "Infra",
-        items: ["Docker", "Git"],
-      },
-      {
-        category: "ML",
-        items: ["PyTorch", "ONNX", "TensorFlow"],
-      },
-    ],
-    socials: [
-      {
-        label: "Email",
-        url: "mailto:viethuy061002@gmail.com",
-        icon: "envelope",
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/huydt84",
-        icon: "github",
-      },
-      {
-        label: "LinkedIn",
-        url: "https://www.linkedin.com/in/huydt84",
-        icon: "linkedin",
-      },
-      {
-        label: "CV",
-        url: "/CV_06032026.pdf",
-        icon: "file-pdf",
-      },
-    ],
+      all: "Tất cả pull request llama.cpp đã được merge",
+    },
+    experience: {
+      title: "Kinh nghiệm",
+      items: [
+        {
+          company: "avatarin",
+          location: "Tokyo",
+          roles: [
+            { title: "Trưởng nhóm AI", period: "01/2026 đến nay" },
+            { title: "Kỹ sư AI", period: "10/2025 đến 01/2026" },
+          ],
+          highlights: [
+            "Dẫn dắt bốn kỹ sư xây dựng hệ thống tìm kiếm tài liệu và AI hội thoại trong môi trường production.",
+            "Xây dựng pipeline tài liệu từ parsing đến reranking, giảm khoảng 25% số lượt tìm kiếm nhờ cache và lọc truy vấn.",
+            "Xây dựng agent theo kịch bản cho hỏi đáp và đặt vé máy bay, giảm một nửa số lần gọi LLM.",
+            "Viết dịch vụ kiểm duyệt dùng tokenizer Rust, throughput cao gấp 20 lần Triton server bằng Python.",
+            "Thiết kế cơ chế gom nhóm và định tuyến request để LLM server tái sử dụng KV cache nhiều hơn.",
+          ],
+        },
+        {
+          company: "Brains Technology",
+          location: "Tokyo",
+          roles: [{ title: "Kỹ sư phần mềm", period: "11/2024 đến 09/2025" }],
+          highlights: [
+            "Xây dựng ChatEI và sản phẩm tìm kiếm dựa trên agent cho tài liệu doanh nghiệp.",
+            "Giảm thời gian phản hồi đầu tiên từ 3,5 s xuống 2,5 s nhờ tối ưu tìm kiếm, chạy embedding bằng llama.cpp và cache.",
+          ],
+        },
+        {
+          company: "Sun Asterisk Vietnam",
+          location: "Hà Nội",
+          roles: [{ title: "Thực tập sinh kỹ sư AI", period: "05/2022 đến 09/2023" }],
+          highlights: [
+            "Xây dựng công cụ nội bộ xác minh người nộp thuế, giảm 83% thời gian kiểm tra thủ công.",
+            "Làm bản thử nghiệm nền tảng tạo video người nói từ văn bản.",
+          ],
+        },
+      ],
+    },
+    writing: {
+      engineeringTitle: "Ghi chép kỹ thuật từ MLX Air (tiếng Anh)",
+      engineeringAll: "Tất cả bài viết về MLX Air",
+    },
+    about: {
+      paragraphs: [
+        "Tôi học Công nghệ Thông tin tại Đại học Bách khoa Hà Nội và làm việc ở Tokyo từ tháng 11 năm 2024. Phần lớn thời gian tôi làm với lớp nằm giữa mô hình và người dùng: scheduler, cache, kernel và hệ thống truy xuất.",
+        "Lúc rảnh tôi chơi cờ vua và đá bóng.",
+      ],
+      facts: [
+        { label: "Học vấn", value: "Cử nhân Công nghệ Thông tin, Đại học Bách khoa Hà Nội, 2024. GPA 3.5." },
+        { label: "Ngoại ngữ", value: "Tiếng Anh (IELTS 7.0) và tiếng Nhật (JLPT N3)" },
+        { label: "Suy luận mô hình", value: "MLX, Metal, llama.cpp, Triton, ONNX, PyTorch" },
+        { label: "Lập trình", value: "Python, Rust, Go, C++, JavaScript" },
+        { label: "Dịch vụ", value: "FastAPI, Gin, Node.js, Docker" },
+        { label: "Dữ liệu", value: "PostgreSQL, MongoDB, MySQL, Milvus" },
+      ],
+    },
   },
   ja: {
     meta: {
-      siteTitle: "Dinh Trong Huy - AIエンジニア",
+      siteTitle: "Dinh Trong Huy | AIエンジニア",
       siteDescription:
-        "LLM推論、サービング、バッチ処理、検索システム、プロダクションAI基盤に取り組むAIエンジニア。",
+        "東京のavatarinでAIチームを率いるDinh Trong Huyのサイト。Apple Silicon向け推論サーバー「MLX Air」を開発しています。",
     },
+    name: "Dinh Trong Huy",
     ui: {
       home: "ホーム",
       blog: "ブログ",
-      about: "概要",
-      work: "作品",
-      experience: "経歴",
-      skills: "スキル",
-      writing: "執筆",
+      about: "自己紹介",
+      work: "開発",
+      writing: "記事",
       language: "言語",
-      theme: "テーマ",
-      openMenu: "メニューを開く",
-      closeMenu: "メニューを閉じる",
-      viewWork: "作品を見る",
-      readBlog: "ブログを読む",
-      selectedTechnicalWork: "主な技術プロジェクト",
-      technicalWriting: "技術記事",
-      blogComingSoon: "ブログ記事は近日公開予定です。",
-      viewAllPosts: "すべての記事を見る",
-      noPosts: "ブログ記事はまだありません。",
-      aboutSection: "概要",
+      theme: "ライト／ダーク表示を切り替える",
+      skipToContent: "本文へ移動",
+      email: "メール",
+      sourceCode: "ソースコード",
+      onThisPage: "目次",
       comments: "コメント",
-      backToBlog: "ブログへ戻る",
-      backHome: "ホームに戻る",
-      blogIndexDescription: "AI、ソフトウェア工学、テクノロジーに関する記事。",
-      blogIndexTitle: "ブログ",
-      blogLead: "AI、ソフトウェアエンジニアリング、テクノロジーについての考察。",
-      notFoundTitle: "404 - ページが見つかりません",
-      notFoundLead: "ページが見つかりません",
-      notFoundBody: "お探しのページは存在しないか、移動しました。",
-      commentsNotConfigured: "コメントはまだ設定されていません。",
-      copyright: "無断転載を禁じます。",
+      allPosts: "すべての記事",
+      noPosts: "記事はまだありません。",
+      backHome: "ホームへ戻る",
+      blogDescription: "言語モデルを動かす仕組みについてのノート。キャッシュ、バッチ処理、メモリなど。",
+      notFoundTitle: "ページが見つかりません",
+      notFoundBody: "URLが間違っているか、ページが移動した可能性があります。",
+      commentsNotConfigured: "コメント欄はまだ設定されていません。",
     },
     hero: {
-      headline: "LLM推論とプロダクションAIシステムを構築するAIエンジニア。",
-      tagline:
-        "LLMサービング、バッチ処理、検索システム、KVキャッシュ最適化、パフォーマンス重視のバックエンド基盤に注力しています。",
-      location: "日本",
+      headline: "Huyです。言語モデルの推論を速くしています。",
+      intro:
+        "東京のavatarinで4人のエンジニアチームを率い、文書検索と会話AIを開発しています。個人では、Apple Silicon搭載Mac向けの推論サーバー「MLX Air」を作っています。",
     },
-    about: [
-      "私は情熱と成果志向を持つAIエンジニアです。ハノイ工科大学で情報技術の学士号を取得し、GPAは3.5でした。AIと機械学習に強い関心があり、チャットボットの構築、モデル推論の最適化、llama.cppなどのオープンソースプロジェクトへの貢献に取り組んできました。",
-      "データ収集やモデル学習から、デプロイやUI開発まで、エンドツーエンドのシステムを作ることが好きです。技術を通じて、効率的で実用的、そして価値のある解決策を生み出すことが私の目標です。",
-    ],
-    selectedWork: [
+    demo: {
+      title: "12件のリクエストで4つのGPUスロットを共有",
+      modes: { static: "静的バッチ", continuous: "連続バッチ" },
+      status: "{step}ステップで{total}件中{done}件が完了。スロット稼働率は{busy}%。",
+      legend: { prompt: "プロンプトを読み込み中", output: "トークンを生成中", held: "バッチの終了待ち" },
+      note: "簡略化したモデルです。各リクエストは2ステップでプロンプトを読み、その後1ステップに1トークンを生成します。",
+      learnMore: "バッチ処理の仕組みを読む",
+      replay: "もう一度再生",
+    },
+    mlxAir: {
+      description:
+        "OpenAI互換のApple Silicon向け推論サーバーです。HTTP、ストリーミング、キュー、キャンセルはRust製ゲートウェイが担当し、モデルの実行はMLX上のPythonワーカーが担当します。スケジューラ、ページ化KVキャッシュ、Metalカーネルは自作です。チャット、音声認識、音声合成に対応しています。",
+      benchmarkTitle: "最適化による変化（低いほど良い）",
+      columns: { model: "モデル", metric: "指標", before: "改善前", after: "改善後" },
+      metrics: { timePerToken: "1トークンあたりの時間", timeToFirstToken: "最初のトークンまで（3,725トークンのプロンプト）" },
+      install: "最新版をインストール",
+    },
+    projects: [
       {
-        name: "avatarin EMI",
-        description:
-          "マルチモーダル文書処理、高度なセマンティック検索、フロー誘導型エージェント、テキスト・画像モデレーション、モデルサービング最適化を備えたRAG・会話AI向けエンタープライズAI基盤。",
-      },
-      {
-        name: "ChatEI / エンタープライズ文書QA",
-        description:
-          "エージェントベースの検索と大規模マルチモーダル文書処理を備えた、企業向け文書QA・インテリジェント検索製品",
-      },
-      {
-        name: "MLX Server Runtime",
-        description:
-          "Rustフロントエンドによる低オーバーヘッド推論に注力し、画像入力、SSEストリーミング、バックプレッシャー、Prometheusテレメトリ、Worker監視、継続的バッチ処理スケジューラ、ベンチマークスイートを備えたApple Silicon向け個人開発のLLMサービングランタイム。",
-      },
-      {
-        name: "エンドツーエンド・ベトナム語音声合成システム",
-        description:
-          "独自に収集・選定したデータセットで学習した方言別モデル、ONNXデプロイ、コンテナ化、ニュース取得から音声化までの自動生成を備えたベトナム語TTSシステム",
-      },
-      {
-        name: "納税者確認ツール",
-        description:
-          "文書アップロード、データ抽出、CAPTCHA認識に対応した社内向け納税者確認自動化ツール。",
-      },
-    ],
-    experiences: [
-      {
-        company: "avatarin",
-        role: "AI Engineer",
-        location: "Tokyo, Japan",
-        period: "Oct 2025 - Present",
-        highlights: [
-          "本番環境向けのRAGと会話AIシステムを開発する4人チームをリードしています。",
-          "パース、チャンク分割、ベクターインデックス、セマンティック検索、再ランキング、キャッシュ、クエリフィルタリングを含む文書処理および検索パイプラインを構築しました。",
-          "LLMサービングコンポーネント（リクエストクラスタリング、KVキャッシュ再利用、モデレーション、Rust tokenizerサイドカー）を最適化し、Pythonベースライン比20倍のスループットを達成しました。",
+        title: "仕事",
+        items: [
+          {
+            name: "avatarin EMI",
+            description:
+              "文書検索と会話AIのための企業向けプラットフォーム。文章と画像が混在する文書の処理、フローに沿って対話するエージェント、テキストと画像のモデレーションを備えています。",
+          },
+          {
+            name: "ChatEI",
+            description: "Brains Technologyで開発した社内文書向けの質問応答製品。エージェントが検索の手順を自分で組み立てます。",
+          },
         ],
       },
       {
-        company: "Brains Technology",
-        role: "Software Engineer",
-        location: "Tokyo, Japan",
-        period: "Nov 2024 - Sep 2025",
-        highlights: [
-          "ChatEI、文書QA、エージェントベースの検索ワークフローを含むエンタープライズRAG製品を構築しました。",
-          "検索最適化、llama.cppによる埋め込み推論の高速化、キャッシュにより、初回応答レイテンシを3.5秒から2.5秒に短縮しました。",
-          "バックエンドサービスとUI開発の両方に必要な範囲で貢献しました。",
-        ],
-      },
-      {
-        company: "llama.cpp",
-        role: "Open-Source Collaborator",
-        location: "Remote",
-        period: "May 2025 - Aug 2025",
-        highlights: [
-          "約10万のGitHubスターを持つ人気のC/C++ LLM推論エンジン llama.cpp に貢献しました。",
-          "新しい埋め込みモデルとランキングモデルをGGUF形式に変換し、推論グラフを実装することでサポートを追加しました。",
-        ],
-      },
-      {
-        company: "Sun Asterisk Vietnam",
-        role: "AI Engineer Internship",
-        location: "Hanoi, Vietnam",
-        period: "May 2022 - Sep 2023",
-        highlights: [
-          "文書アップロードとデータ抽出を自動化した内部の納税者確認ツールを構築しました。",
-          "公式納税ポータルのCAPTCHAを突破する深層学習モデルを学習し、93%の精度を達成するとともに、手作業による確認時間を83%削減しました。",
-          "SadTalker と Tacotron2 を使って、テキストからトーキングヘッド動画を生成するPoCプラットフォームを開発しました。",
+        title: "個人開発",
+        items: [
+          {
+            name: "SecretGuard",
+            url: repo("secret-guard"),
+            description:
+              "Go製のコマンドラインツール。コード、git履歴、AIエージェントのログ、Dockerのメタデータから漏えいしたシークレットを見つけ、対処を支援します。",
+          },
+          {
+            name: "Kotoba",
+            url: repo("japanese-flashcard"),
+            description:
+              "ベトナム語話者のための日本語単語アプリ。先生がクラスと単語カードを作り、生徒は自分のスケジュールで復習します。",
+          },
+          {
+            name: "Gmailアシスタント",
+            url: repo("google-management"),
+            description:
+              "Rust製のサービス。届いたメールを仕分けし、重要なものをMLX Air上のローカルモデルで要約してTelegramに通知します。",
+          },
+          {
+            name: "ベトナム語音声合成",
+            description:
+              "卒業研究。自作のデータセットで5種類の方言音声を学習し、オンラインニュースを音声に変換するパイプラインを作りました。",
+          },
         ],
       },
     ],
-    skills: [
-      {
-        category: "LLM Serving",
-        items: ["MLX", "llama.cpp", "LLM Inference", "Triton"],
+    openSource: {
+      title: "オープンソース",
+      intro:
+        "2025年に、C/C++製の推論エンジンllama.cppへ埋め込みモデルとリランキングモデルの対応を追加しました。GGUFへの変換と推論グラフの実装を担当しています。",
+      pullRequests: {
+        neobert: "NeoBERTに対応",
+        distilbert: "DistilBERTに対応",
+        bertRerank: "BERT系列分類モデルによるリランキング",
+        geglu: "GEGLU活性化関数",
+        replicaSet: "テストコンテナでのMongoDBレプリカセット",
       },
-      {
-        category: "Database",
-        items: ["MongoDB", "PostgreSQL", "MySQL", "Milvus"],
-      },
-      {
-        category: "Language",
-        items: ["Python", "Golang", "C++", "JavaScript", "Flutter"],
-      },
-      {
-        category: "Backend",
-        items: ["FastAPI", "Gin Gonic", "Node.js"],
-      },
-      {
-        category: "Infra",
-        items: ["Docker", "Git"],
-      },
-      {
-        category: "ML",
-        items: ["PyTorch", "ONNX", "TensorFlow"],
-      },
-    ],
-    socials: [
-      {
-        label: "Email",
-        url: "mailto:viethuy061002@gmail.com",
-        icon: "envelope",
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/huydt84",
-        icon: "github",
-      },
-      {
-        label: "LinkedIn",
-        url: "https://www.linkedin.com/in/huydt84",
-        icon: "linkedin",
-      },
-      {
-        label: "CV",
-        url: "/CV_06032026.pdf",
-        icon: "file-pdf",
-      },
-    ],
+      all: "llama.cppでマージされたプルリクエスト一覧",
+    },
+    experience: {
+      title: "経歴",
+      items: [
+        {
+          company: "avatarin",
+          location: "東京",
+          roles: [
+            { title: "AIチームリード", period: "2026年1月〜現在" },
+            { title: "AIエンジニア", period: "2025年10月〜2026年1月" },
+          ],
+          highlights: [
+            "4人のエンジニアを率い、本番環境の文書検索と会話AIを開発しています。",
+            "文書の解析からリランキングまでのパイプラインを構築し、キャッシュとクエリの絞り込みで検索処理を約25%削減しました。",
+            "質問応答と航空券予約のための対話エージェントを開発し、LLMの呼び出し回数を半分に減らしました。",
+            "Rust製トークナイザーを使ったモデレーションサービスを開発し、PythonのTritonサーバーの20倍のスループットを達成しました。",
+            "LLMサーバーのKVキャッシュ再利用を増やすため、リクエストのクラスタリングとルーティングを設計しました。",
+          ],
+        },
+        {
+          company: "Brains Technology",
+          location: "東京",
+          roles: [{ title: "ソフトウェアエンジニア", period: "2024年11月〜2025年9月" }],
+          highlights: [
+            "ChatEIと、企業文書向けのエージェント型検索製品を開発しました。",
+            "検索の改善、llama.cppによる埋め込みの高速化、キャッシュにより、最初の応答までの時間を3.5秒から2.5秒に短縮しました。",
+          ],
+        },
+        {
+          company: "Sun Asterisk Vietnam",
+          location: "ハノイ",
+          roles: [{ title: "AIエンジニア インターン", period: "2022年5月〜2023年9月" }],
+          highlights: [
+            "社内向けの納税者確認ツールを開発し、手作業の確認時間を83%削減しました。",
+            "テキストから人物が話す動画を生成するプラットフォームを試作しました。",
+          ],
+        },
+      ],
+    },
+    writing: {
+      engineeringTitle: "MLX Airの技術ノート（英語）",
+      engineeringAll: "MLX Airの記事一覧",
+    },
+    about: {
+      paragraphs: [
+        "ハノイ工科大学で情報技術を学び、2024年11月から東京で働いています。スケジューラ、キャッシュ、カーネル、検索など、モデルと利用者の間にある層を主に手がけています。",
+        "趣味はチェスとサッカーです。",
+      ],
+      facts: [
+        { label: "学歴", value: "ハノイ工科大学 情報技術 学士（2024年）、GPA 3.5" },
+        { label: "語学", value: "英語（IELTS 7.0）、日本語（JLPT N3）" },
+        { label: "推論", value: "MLX、Metal、llama.cpp、Triton、ONNX、PyTorch" },
+        { label: "プログラミング", value: "Python、Rust、Go、C++、JavaScript" },
+        { label: "サービス", value: "FastAPI、Gin、Node.js、Docker" },
+        { label: "データ", value: "PostgreSQL、MongoDB、MySQL、Milvus" },
+      ],
+    },
   },
 };
 

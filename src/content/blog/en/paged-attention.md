@@ -7,7 +7,7 @@ tags: [attention, AI, kv-cache, optimization]
 draft: false
 ---
 
-PagedAttention [1](#references) is one of the key ideas behind high-throughput LLM serving systems such as vLLM. It does not change the Transformer architecture. It does not remove the need to compute attention. Instead, it changes how the KV cache is stored and managed during inference.
+PagedAttention [1](#reference) is one of the key ideas behind high-throughput LLM serving systems such as vLLM. It does not change the Transformer architecture. It does not remove the need to compute attention. Instead, it changes how the KV cache is stored and managed during inference.
 
 # 1. Prerequisites
 To fully understand KV caching, we need to be familiar with these concepts:

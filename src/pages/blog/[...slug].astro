@@ -1,33 +1,16 @@
 ---
-import { render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
-import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
-import { getBlogSlug, getLocalizedBlogPosts } from "../../lib/blog";
+import BlogPostLayout from "@/layouts/BlogPostLayout.astro";
+import { getBlogSlug, getLocalizedBlogPosts } from "@/lib/blog";
 
 export async function getStaticPaths() {
   const posts = await getLocalizedBlogPosts("en");
-  return posts.map((post) => ({
-    params: { slug: getBlogSlug(post) },
-    props: { post },
-  }));
+  return posts.map((post) => ({ params: { slug: getBlogSlug(post) }, props: { post } }));
 }
 
 export interface Props {
   post: CollectionEntry<"blog">;
 }
-
-const { post } = Astro.props;
-const { Content } = await render(post);
 ---
 
-<BlogPostLayout
-  title={post.data.title}
-  description={post.data.description}
-  pubDate={post.data.pubDate}
-  tags={post.data.tags}
-  slug={getBlogSlug(post)}
-  locale="en"
-  siteName="Dinh Trong Huy - AI Engineer"
->
-  <Content />
-</BlogPostLayout>
+<BlogPostLayout post={Astro.props.post} locale="en" />

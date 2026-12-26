@@ -60,3 +60,12 @@ export function toLanguageTag(locale: Locale): string {
       return "en-US";
   }
 }
+
+export function formatDate(date: Date, locale: Locale): string {
+  return date.toLocaleDateString(toLanguageTag(locale), {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}

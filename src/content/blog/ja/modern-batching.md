@@ -1,7 +1,7 @@
 ---
 locale: ja
 title: "現代システムにおける Batching"
-description: 現代システムにおける batching
+description: batch をいつ実行するか、どの request をまとめられるか、残りをどこで待たせるか
 pubDate: 2026-07-01
 tags: [AI, batching, optimization]
 draft: false
