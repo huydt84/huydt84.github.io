@@ -164,6 +164,18 @@ export const localeContent: Record<Locale, LocaleContent> = {
               "Japanese vocabulary app for Vietnamese speakers. Teachers create classes and flashcards; students review on a personal schedule.",
           },
           {
+            name: "House Checklist",
+            url: repo("house-checklist"),
+            description:
+              "Apartment-hunting app for Japan. Keep a shortlist, take notes at viewings, and compare up to four apartments by cost and commute. You can fill it in offline and invite others to search with you.",
+          },
+          {
+            name: "Trip planner",
+            url: repo("travel-plan"),
+            description:
+              "Live itinerary for group trips that shows what is happening now and counts down to what comes next. Members can comment and suggest changes, and the group can track its expenses.",
+          },
+          {
             name: "Gmail assistant",
             url: repo("google-management"),
             description:
@@ -329,6 +341,18 @@ export const localeContent: Record<Locale, LocaleContent> = {
               "Ứng dụng học từ vựng tiếng Nhật cho người Việt. Giáo viên tạo lớp và flashcard, học sinh ôn theo lịch riêng.",
           },
           {
+            name: "House Checklist",
+            url: repo("house-checklist"),
+            description:
+              "Ứng dụng tìm thuê nhà ở Nhật. Lưu danh sách nhà quan tâm, ghi chú khi đi xem và so sánh tối đa bốn căn theo chi phí và quãng đường đi lại. Có thể ghi chép khi không có mạng và mời người khác cùng tìm.",
+          },
+          {
+            name: "Lên kế hoạch du lịch",
+            url: repo("travel-plan"),
+            description:
+              "Lịch trình trực tiếp cho chuyến đi theo nhóm, hiển thị hoạt động đang diễn ra và đếm ngược đến hoạt động tiếp theo. Thành viên có thể bình luận, đề xuất thay đổi, và cả nhóm theo dõi được chi phí.",
+          },
+          {
             name: "Trợ lý Gmail",
             url: repo("google-management"),
             description:
@@ -491,6 +515,18 @@ export const localeContent: Record<Locale, LocaleContent> = {
             url: repo("japanese-flashcard"),
             description:
               "ベトナム語話者のための日本語単語アプリ。先生がクラスと単語カードを作り、生徒は自分のスケジュールで復習します。",
+          },
+          {
+            name: "House Checklist",
+            url: repo("house-checklist"),
+            description:
+              "日本での賃貸探しのためのアプリ。候補の整理、内見メモ、費用と通勤・移動時間による最大4件の比較ができます。オフラインでも記入でき、一緒に探す人を招待できます。",
+          },
+          {
+            name: "旅行プランナー",
+            url: repo("travel-plan"),
+            description:
+              "グループ旅行のためのライブ旅程表。今の予定を表示し、次の予定までをカウントダウンします。メンバーはコメントや変更の提案ができ、グループの費用も管理できます。",
           },
           {
             name: "Gmailアシスタント",
